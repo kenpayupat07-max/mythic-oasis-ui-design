@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Refine screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&amp;family=Pixelify+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffc65a}a:hover{color:#ffe6a8}
+.screen{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Kanit',sans-serif;color:#efe9dc;background:#0c0b12}
+.screen button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.screen button:disabled{cursor:not-allowed;opacity:.4}
+.backdrop{position:absolute;inset:0;background:url(/_blob/b743073d76b426904e2696a36cfed99d) center/cover no-repeat;image-rendering:pixelated}
+.backdrop::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(14,12,24,.2) 30%,rgba(14,12,24,.8) 100%)}
+.px{font-family:'Pixelify Sans','Kanit',sans-serif}
+.win{position:absolute;background-color:#1d1b26;background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 3px #0c0b12,inset 0 0 0 6px #5d5876,inset 0 0 0 9px #2c2a3a,inset 0 0 0 12px #0c0b12,inset 0 14px 30px -10px rgba(255,170,80,.2);clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.win::before{content:'';position:absolute;inset:16px;pointer-events:none;background:linear-gradient(#8a8d94,#8a8d94) top left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) top right/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom right/6px 6px no-repeat}
+.rule{height:6px;flex-shrink:0;background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.well{background:#16151e;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #2f2c3e}
+.close{width:40px;height:40px;padding:0;display:grid;place-items:center;border:0;background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #24222f}
+.inv{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;background:transparent;border:0;text-align:left;font-size:15px}
+.inv:hover{background:rgba(255,255,255,.04)}
+.inv-on{background:rgba(232,137,43,.14);box-shadow:inset 3px 0 0 #e8892b}
+.inv-ico{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;background:#0c0b12;box-shadow:inset 0 0 0 2px #5d5876}
+.inv-ico img{width:36px;height:36px;image-rendering:pixelated;object-fit:contain}
+.seg{display:flex;background:#24222f;box-shadow:inset 0 0 0 2px #0c0b12}
+.seg button{flex:1;padding:9px 0;background:transparent;border:0;font-size:15px;color:#c9ccd1}
+.seg .on{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12}
+.btn{padding:13px 18px;border:0;font-size:18px}
+.btn-main{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #c4561c,inset 0 3px 0 2px #ffc65a}
+.btn-ghost{background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #24222f,inset 0 3px 0 2px #5d5876}
+.anvil{width:200px;height:200px;display:grid;place-items:center;background:#0c0b12;box-shadow:inset 0 0 0 3px #2f2c3e;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.anvil img{width:120px;height:120px;image-rendering:pixelated;object-fit:contain}
+.gauge{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.gauge-in{width:120px;height:120px;border-radius:50%;background:#100f16;box-shadow:inset 0 0 0 3px #0c0b12;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hammer{position:absolute;right:-8px;bottom:4px;display:flex;align-items:center;gap:6px;padding:4px 10px;background:#7a1a12;color:#ffd6cc;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{padding:8px 10px;font-size:12px;font-weight:600;color:#c9ccd1;text-align:right;border-bottom:2px solid #36334a}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:7px 10px;text-align:right;border-bottom:2px solid #1f1d29}
+.tbl td:last-child,.tbl th:last-child{text-align:left}
+.cur td{background:rgba(232,137,43,.18);color:#ffc65a}
+.safe{color:#a6c46e}.risk{color:#ff8a6a}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:14px;border-bottom:2px solid #24222f}
+.k{color:#c9ccd1}
+.res{padding:12px 16px;font-size:15px;text-align:center;background:#100f16}
+/* scene layer */
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.chain{position:absolute;top:0;width:14px;background:repeating-linear-gradient(180deg,#0e0f12 0 2px,#6b6e76 2px 9px,#0e0f12 9px 11px,#3d3e44 11px 16px);box-shadow:0 0 0 2px #0e0f12}
+.lantern{position:absolute;width:28px;height:40px;animation:flick 2.2s steps(3) infinite}
+.lantern::before{content:'';position:absolute;left:50%;top:55%;width:240px;height:240px;margin:-120px 0 0 -120px;background:radial-gradient(circle,rgba(255,170,60,.38),rgba(255,140,40,.08) 45%,transparent 70%)}
+.lantern svg{position:relative}
+@keyframes flick{50%{opacity:.82}}
+.ember{position:absolute;bottom:-10px;width:4px;height:4px;background:#ffc65a;box-shadow:0 0 6px 2px rgba(255,150,50,.6);opacity:0;animation:rise 10s linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:.8}100%{transform:translate(50px,-920px);opacity:0}}
+.fog{position:absolute;left:-10%;right:-10%;bottom:-70px;height:300px;background:radial-gradient(ellipse at 30% 60%,rgba(150,140,200,.16),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(150,140,200,.12),transparent 55%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(6%)}}
+@media (prefers-reduced-motion: reduce){.ember,.fog,.lantern{animation:none}}
+</style>
+</helmet>
+<div class="screen">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="fx-layer" aria-hidden="true">
+    <div class="fog"></div>
+    <span class="ember" style="left: 2%; animation-duration: 9s"></span>
+    <span class="ember" style="left: 4.5%; animation-duration: 12s; animation-delay: -4s"></span>
+    <span class="ember" style="left: 20%; animation-duration: 11s; animation-delay: -2s"></span>
+    <span class="ember" style="left: 55%; animation-duration: 9s; animation-delay: -5s"></span>
+    <span class="ember" style="left: 93%; animation-duration: 10s; animation-delay: -6s"></span>
+    <span class="ember" style="left: 97.5%; animation-duration: 9s; animation-delay: -8s"></span>
+    <div class="chain" style="left: 236px; height: 74px"></div>
+    <div class="chain" style="left: 1350px; height: 74px"></div>
+    <div class="chain" style="left: 45px; height: 50px; width: 10px"></div>
+    <div class="lantern" style="left: 36px; top: 48px"><svg width="28" height="40" viewBox="0 0 7 10" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="1" fill="#55575e"></rect><rect x="1" y="1" width="5" height="1" fill="#2b2c31"></rect><rect x="1" y="2" width="5" height="6" fill="#0e0f12"></rect><rect x="2" y="3" width="3" height="4" fill="#ffc65a"></rect><rect x="3" y="4" width="1" height="2" fill="#fff1d0"></rect><rect x="1" y="8" width="5" height="1" fill="#2b2c31"></rect><rect x="2" y="9" width="3" height="1" fill="#55575e"></rect></svg></div>
+    <div class="chain" style="left: 1545px; height: 50px; width: 10px"></div>
+    <div class="lantern" style="left: 1536px; top: 48px"><svg width="28" height="40" viewBox="0 0 7 10" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="1" fill="#55575e"></rect><rect x="1" y="1" width="5" height="1" fill="#2b2c31"></rect><rect x="1" y="2" width="5" height="6" fill="#0e0f12"></rect><rect x="2" y="3" width="3" height="4" fill="#ffc65a"></rect><rect x="3" y="4" width="1" height="2" fill="#fff1d0"></rect><rect x="1" y="8" width="5" height="1" fill="#2b2c31"></rect><rect x="2" y="9" width="3" height="1" fill="#55575e"></rect></svg></div>
+  </div>
+
+  <div class="win" style="left: 100px; top: 70px; width: 1400px; height: 790px; padding: 28px 34px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span class="px" style="font-size: 30px; font-weight: 700; color: #ffc65a; text-shadow: 3px 3px 0 #0e0f12; letter-spacing: 1px">REFINE</span>
+        <span style="font-size: 15px; color: #c9ccd1">ตีบวกอุปกรณ์ · ช่างตีเหล็ก</span>
+      </div>
+      <span class="px" style="margin-left: auto; font-size: 15px; color: #c9ccd1">Silver <span style="color: #ffc65a">{{silver}}</span></span>
+      <button class="close" aria-label="ปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    </div>
+    <div class="rule"></div>
+
+    <div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr) 400px; gap: 22px">
+      <div class="well" style="padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span class="px" style="font-size: 13px; color: #c9ccd1; margin: 0 0 6px 6px; letter-spacing: .06em">อุปกรณ์</span>
+        <sc-for list="{{inv}}" as="it" hint-placeholder-count="4">
+          <button class="inv {{it.cls}}" onClick="{{it.pick}}">
+            <span class="inv-ico"><img src="{{it.img}}" alt=""></span>
+            <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span>{{it.name}}</span><span class="k" style="font-size: 12px">{{it.who}}</span></span>
+            <span class="px" style="margin-left: auto; font-size: 17px; color: {{it.lvColor}}">{{it.lvText}}</span>
+          </button>
+        </sc-for>
+        <div style="margin-top: auto; padding: 0 6px">
+          <div class="kv"><span class="k">Ori ธรรมดา (100 Silver)</span><span class="px">{{oriN}}</span></div>
+          <div class="kv"><span class="k">Ori เทพ (1,000 Silver)</span><span class="px">{{oriG}}</span></div>
+          <div class="kv" style="border-bottom: 0"><span class="k">ซ่อม: 200 Silver × ขั้น</span><span></span></div>
+        </div>
+      </div>
+
+      <div class="well" style="padding: 18px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 28px">
+          <div style="position: relative">
+            <div class="anvil"><img src="{{sel.img}}" alt="{{sel.name}}" style="filter: {{sel.filter}}"></div>
+            <sc-if value="{{isRed}}" hint-placeholder-val="{{ false }}">
+              <span class="hammer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9v6H3z M12 9h9v2h-9z M7 13h2v8H7z" fill="#ff6b5a" stroke="#0e0f12" stroke-width="1"></path></svg>ติดค้อนแดง</span>
+            </sc-if>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+            <div class="gauge" style="background: conic-gradient({{gaugeColor}} 0 {{rate}}%, #24222f {{rate}}% 100%)">
+              <div class="gauge-in"><span class="px" style="font-size: 34px; color: #ffc65a">{{rate}}%</span><span class="k" style="font-size: 12px">โอกาสสำเร็จ</span></div>
+            </div>
+            <span class="{{riskCls}}" style="font-size: 15px">{{riskText}}</span>
+          </div>
+        </div>
+        <div style="font-size: 22px; font-weight: 600; color: #efe9dc">{{sel.name}} <span class="px" style="color: #ffc65a">{{fromTo}}</span></div>
+        <span class="k" style="font-size: 14px">{{sel.note}}</span>
+        <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 8px">
+          <div class="seg" role="group" aria-label="ชนิด Ori">
+            <button class="{{normalCls}}" onClick="{{useNormal}}">Ori ธรรมดา</button>
+            <button class="{{godCls}}" onClick="{{useGod}}">Ori เทพ</button>
+          </div>
+          <div class="kv"><span class="k">ใช้ต่อครั้ง</span><span>{{useText}}</span></div>
+          <div class="kv"><span class="k">ตีพลาดที่ +5 ขึ้นไป โอกาสติดค้อนแดง <span style="font-size: 12px">[ข้อเสนอ]</span></span><span class="px" style="color: #ff8a6a">30%</span></div>
+        </div>
+        <sc-if value="{{hasResult}}" hint-placeholder-val="{{ false }}">
+          <div class="res" style="width: 100%; max-width: 500px; box-sizing: border-box; color: {{resColor}}; box-shadow: inset 0 0 0 2px {{resColor}}">{{resText}}</div>
+        </sc-if>
+        <div style="margin-top: auto; display: flex; gap: 10px; width: 100%; max-width: 500px">
+          <sc-if value="{{broken}}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-ghost" style="flex: 1" onClick="{{repair}}">ซ่อม · <span class="px">{{repairCost}}</span> Silver</button>
+          </sc-if>
+          <button class="btn btn-main" style="flex: 1" onClick="{{refine}}" disabled="{{cannot}}">ตีบวก</button>
+        </div>
+      </div>
+
+      <div class="well" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <span class="px" style="font-size: 13px; color: #c9ccd1; letter-spacing: .06em">ตารางโอกาส (refine.ts)</span>
+        <table class="tbl">
+          <thead><tr><th>ขั้น</th><th>Ori ธรรมดา</th><th>Ori เทพ</th><th>ถ้าพลาด</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+              <tr class="{{r.cls}}"><td class="px">+{{r.lv}}</td><td class="px">{{r.n}}%</td><td class="px">{{r.g}}%</td><td class="{{r.riskCls}}">{{r.risk}}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <p style="margin: auto 0 0; font-size: 13px; line-height: 1.6; color: #c9ccd1">ตีได้สูงสุด +9 · ต่ำกว่า +5 พลาดแล้วเสียแค่ Ori · ตั้งแต่ +5 พลาดแล้วไอเทม<span style="color: #ff8a6a">แตก</span> (ต้องซ่อมก่อนตีต่อ) · <span style="color: #ff8a6a">ค้อนแดง</span> = ล็อกถาวร ตีต่อไม่ได้</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var TABLE = [[90, 100], [80, 90], [70, 80], [60, 80], [50, 70], [35, 55], [25, 45], [20, 40], [15, 35]];
+var MAX = 9, ORI = { normal: 100, god: 1000 }, REPAIR = 200, RED = 30;
+var ITEMS = [
+  { id: "sword", name: "ดาบฝึกหัด", who: "อาวุธเริ่มต้นนักดาบ", img: "/_blob/c69e1f8580e69aba21acb7409182e4b4", lv: 4 },
+  { id: "katana", name: "ดาบคาตานะ", who: "เฉพาะ Samurai", img: "/_blob/be8e589a6b2dc35aa226796e5f00481c", lv: 6 },
+  { id: "hammer", name: "ค้อนศึก", who: "เฉพาะ Paladin", img: "/_blob/b41e8a7103d35b9f2516ff8847134065", lv: 2 },
+  { id: "axes", name: "ขวานคู่", who: "เฉพาะ Berserker", img: "/_blob/a759140a24d78224926341be2302d5e1", lv: 0 },
+  { id: "shield", name: "โล่ไม้เสริมเหล็ก", who: "Knight / Paladin", img: "/_blob/6ad359fffc4d08c319347ab0c8a2cd20", lv: 5 }
+];
+var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+class Component extends DCLogic {
+  st() {
+    var s = this.state || {};
+    return {
+      sel: s.sel || "sword", ori: s.ori || "normal",
+      lv: s.lv || ITEMS.reduce(function (m, it) { m[it.id] = it.lv; return m; }, {}),
+      broken: s.broken || {}, red: s.red || { shield: true },
+      silver: s.silver == null ? 48200 : s.silver, oriN: s.oriN == null ? 24 : s.oriN, oriG: s.oriG == null ? 3 : s.oriG,
+      result: s.result || null
+    };
+  }
+  renderVals() {
+    var self = this, S = this.st();
+    var item = ITEMS.find(function (i) { return i.id === S.sel; });
+    var cur = S.lv[item.id], maxed = cur >= MAX, step = maxed ? null : TABLE[cur];
+    var rate = step ? (S.ori === "god" ? step[1] : step[0]) : 0;
+    var risky = cur + 1 >= 5;
+    var isBroken = !!S.broken[item.id], isRed = !!S.red[item.id];
+    var haveOri = S.ori === "god" ? S.oriG > 0 : S.oriN > 0;
+    var cannot = maxed || isBroken || isRed || !haveOri;
+    var refine = function () {
+      var c = self.st(), it = ITEMS.find(function (i) { return i.id === c.sel; }), l = c.lv[it.id], st = TABLE[l];
+      var r = c.ori === "god" ? st[1] : st[0];
+      var nlv = Object.assign({}, c.lv), nb = Object.assign({}, c.broken), nr = Object.assign({}, c.red), res;
+      var next = { oriN: c.oriN - (c.ori === "normal" ? 1 : 0), oriG: c.oriG - (c.ori === "god" ? 1 : 0) };
+      if (Math.random() * 100 < r) { nlv[it.id] = l + 1; res = { ok: true, text: "สำเร็จ! " + it.name + " +" + (l + 1) }; }
+      else if (l + 1 < 5) { res = { ok: false, text: "ล้มเหลว — เสีย Ori แต่ไอเทมปลอดภัย (+" + l + ")" }; }
+      else if (Math.random() * 100 < RED) { nr[it.id] = true; res = { ok: false, bad: true, text: "ล้มเหลว — ติดค้อนแดง! " + it.name + " +" + l + " ถูกล็อก ตีต่อไม่ได้อีก" }; }
+      else { nb[it.id] = true; res = { ok: false, bad: true, text: "ล้มเหลว — " + it.name + " +" + l + " (แตก) ต้องซ่อมก่อนตีต่อ" }; }
+      self.setState(Object.assign(next, { lv: nlv, broken: nb, red: nr, result: res }));
+    };
+    var res = S.result;
+    return {
+      silver: fmt(S.silver), oriN: S.oriN, oriG: S.oriG,
+      inv: ITEMS.map(function (it) {
+        var l = S.lv[it.id], b = !!S.broken[it.id], rd = !!S.red[it.id];
+        return Object.assign({}, it, {
+          who: rd ? "ติดค้อนแดง" : b ? "แตก · ต้องซ่อม" : it.who,
+          lvText: "+" + l, lvColor: rd || b ? "#ff6b5a" : "#ffc65a",
+          cls: it.id === S.sel ? "inv-on" : "",
+          pick: function () { self.setState({ sel: it.id, result: null }); }
+        });
+      }),
+      sel: Object.assign({}, item, {
+        filter: isRed ? "grayscale(1) sepia(1) hue-rotate(-40deg) saturate(5) brightness(.7)" : isBroken ? "grayscale(1) brightness(.55)" : "none",
+        note: "โบนัสต่อขั้นยังไม่ได้ออกแบบในเกม · ตอนนี้เก็บแค่ระดับ +"
+      }),
+      isRed: isRed,
+      fromTo: maxed ? "+9 (สูงสุด)" : "+" + cur + " → +" + (cur + 1),
+      rate: rate, gaugeColor: rate >= 70 ? "#a6c46e" : rate >= 35 ? "#ffc65a" : "#ff8a6a",
+      riskText: isRed ? "ติดค้อนแดง — ตีต่อไม่ได้" : isBroken ? "ไอเทมแตก — ซ่อมก่อน" : maxed ? "" : (risky ? "ขั้นนี้ พลาดแล้ว แตก / ค้อนแดงได้" : "ขั้นนี้ ไม่แตก / ไม่แดง"),
+      riskCls: risky || isRed || isBroken ? "risk" : "safe",
+      normalCls: S.ori === "normal" ? "on" : "", godCls: S.ori === "god" ? "on" : "",
+      useNormal: function () { self.setState({ ori: "normal" }); }, useGod: function () { self.setState({ ori: "god" }); },
+      useText: S.ori === "god" ? "Ori เทพ 1 ชิ้น (1,000 Silver)" : "Ori ธรรมดา 1 ชิ้น (100 Silver)",
+      cannot: cannot, refine: refine,
+      broken: isBroken, repairCost: fmt(Math.max(1, cur) * REPAIR),
+      repair: function () { var c = self.st(), nb = Object.assign({}, c.broken); delete nb[c.sel]; self.setState({ broken: nb, silver: c.silver - Math.max(1, c.lv[c.sel]) * REPAIR, result: { ok: true, text: "ซ่อมเรียบร้อย ระดับ + ยังอยู่เท่าเดิม" } }); },
+      hasResult: !!res, resText: res ? res.text : "", resColor: !res ? "#efe9dc" : res.ok ? "#a6c46e" : res.bad ? "#ff6b5a" : "#ffc65a",
+      rows: TABLE.map(function (t, i) { var lv = i + 1; return { lv: lv, n: t[0], g: t[1], risk: lv >= 5 ? "แตก / ค้อนแดง" : "เสียแค่ Ori", riskCls: lv >= 5 ? "risk" : "safe", cls: !maxed && lv === cur + 1 ? "cur" : "" }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

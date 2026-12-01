@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Premium screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Kanit:wght@400;500;600&amp;family=Noto+Serif+Thai:wght@400;600&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e9c98a}a:hover{color:#fff1d0}
+.screen{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Noto Serif Thai','Kanit',serif;color:#e9dcc0;background:#16151a}
+.screen button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.backdrop{position:absolute;inset:0;background:url(/_blob/c967ab50b32ee725558c699a18ac033c) center/cover no-repeat;filter:blur(4px) brightness(.3)}
+.serif{font-family:'Cinzel',serif}
+.num{font-family:'Pixelify Sans',monospace}
+.plate{position:absolute;background-color:#1b1a17;background-image:radial-gradient(ellipse at 35% 40%,rgba(255,250,235,.07),transparent 65%),radial-gradient(circle,rgba(232,224,204,.8) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(232,224,204,.45) 0 .8px,transparent 1.2px),radial-gradient(circle,rgba(232,224,204,.3) 0 .7px,transparent 1px);background-size:100% 100%,97px 83px,61px 53px,37px 41px;background-position:0 0,11px 17px,40px 5px,3px 29px;border:1px solid rgba(232,224,204,.85);box-shadow:0 0 0 3px #1b1a17,0 0 0 4px rgba(232,224,204,.45),0 10px 24px rgba(0,0,0,.55)}
+.deco::before{content:'';position:absolute;inset:5px;pointer-events:none;background:url(/_blob/5a711a1c4bbc709cd8f553cd346b33bb) top left/56px auto no-repeat,url(/_blob/f401a6290bdd0d2e856a56b7e14c4a9e) top right/56px auto no-repeat,url(/_blob/85146bfdb03b128f1d28969a2de990ba) bottom left/56px auto no-repeat,url(/_blob/fcb6a25b860ca617c9bd6cce4e9db60c) bottom right/56px auto no-repeat}
+.deco::after{content:'';position:absolute;left:50%;top:-13px;width:26px;height:26px;margin-left:-13px;pointer-events:none;background:url(/_blob/20f367c68da3e8f6e8e6f7cfcb888e84) center/26px no-repeat}
+.plate.deco>*{position:relative}
+.rule{height:24px;flex-shrink:0;background:url(/_blob/d9048e845cfe0f3a939109a4d2374669) center/auto 24px no-repeat}
+.box{background:rgba(20,19,16,.85);border:1px solid rgba(232,224,204,.35);box-shadow:inset 0 0 0 3px rgba(20,19,16,.85),inset 0 0 0 4px rgba(232,224,204,.12)}
+.close{width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;border:1px solid rgba(232,224,204,.4);color:#e8e0cc}
+.ben{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid rgba(232,224,204,.12)}
+.ben-ico{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(232,224,204,.6);box-shadow:0 0 0 3px #141310,0 0 0 4px rgba(232,224,204,.2)}
+.big{font-family:'Pixelify Sans',monospace;font-size:22px;color:#fff1d0}
+.plan{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;text-align:center}
+.plan:hover{border-color:rgba(232,224,204,.8)}
+.plan-on{border-color:#e8e0cc;box-shadow:inset 0 0 0 3px rgba(20,19,16,.85),inset 0 0 0 4px rgba(232,224,204,.45),0 0 18px rgba(232,224,204,.25)}
+.seg{display:flex;border:1px solid rgba(232,224,204,.45)}
+.seg button{flex:1;padding:10px 0;background:transparent;border:0;font-size:15px;color:#a99a80}
+.seg .on{background:#e8e0cc;color:#1b1a17;font-weight:600}
+.btn{padding:13px 18px;border:1px solid #0e0f12;font-size:16px}
+.btn-main{background:#e8e0cc;color:#1b1a17;box-shadow:inset 0 0 0 1px #fff8e6,0 0 0 1px rgba(232,224,204,.6);font-weight:600}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(232,224,204,.12);font-size:14px}
+.k{color:#a99a80}
+.chip{padding:5px 12px;background:transparent;border:1px solid rgba(232,224,204,.35);font-size:13px;color:#a99a80}
+.chip-on{border-color:#e8e0cc;color:#fff1d0;background:rgba(232,224,204,.1)}
+.tag{padding:0 6px;font-size:11px;color:#1b1a17;background:#a99a80}
+/* ---- pixel-art theme (round 4) ---- */
+.screen{font-family:'Kanit',sans-serif;color:#efe9dc;background:#0e0f12}
+.backdrop{background:url(/_blob/91c55b963e5b09544744ff54bd484e95) center/cover no-repeat;filter:none;image-rendering:pixelated}
+.backdrop::after{content:'';position:absolute;inset:0;background:rgba(10,10,12,.74)}
+.serif{font-family:'Pixelify Sans','Kanit',sans-serif;letter-spacing:.02em}
+.plate{background-color:#1b1c20;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 4px,transparent 4px 8px);border:0;box-shadow:inset 0 0 0 3px #0e0f12,inset 0 0 0 6px #55575e,inset 0 0 0 9px #2b2c31,inset 0 0 0 12px #0e0f12;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.deco::before{inset:16px;background:linear-gradient(#8a8d94,#8a8d94) top left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) top right/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom right/6px 6px no-repeat}
+.deco::after{display:none}
+.rule{height:6px;background:linear-gradient(#0e0f12,#0e0f12) 0 0/100% 3px no-repeat,linear-gradient(#3d3e44,#3d3e44) 0 3px/100% 3px no-repeat}
+.box{background:#141518;border:0;box-shadow:inset 0 0 0 2px #0e0f12,inset 0 0 0 4px #2b2c31}
+.close{border:0;background:#3d3e44;box-shadow:inset 0 0 0 2px #0e0f12,inset 0 -3px 0 2px #2b2c31;color:#efe9dc}
+.btn{border:0;font-size:17px}
+.btn-main{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0e0f12,inset 0 -4px 0 2px #c4561c,inset 0 3px 0 2px #ffc65a}
+.plan:hover{box-shadow:inset 0 0 0 2px #0e0f12,inset 0 0 0 4px #55575e}
+.plan-on{box-shadow:inset 0 0 0 2px #0e0f12,inset 0 0 0 4px #e8892b;background:#1f1a14}
+.seg{border:0;box-shadow:inset 0 0 0 2px #0e0f12;background:#24252a}
+.seg button{color:#c9ccd1;font-size:16px}
+.seg .on{background:#e8892b;color:#1b1c20;box-shadow:inset 0 0 0 2px #0e0f12}
+.chip{border:0;background:#24252a;color:#c9ccd1;box-shadow:inset 0 0 0 2px #0e0f12}
+.chip-on{background:#3d3e44;color:#ffc65a;box-shadow:inset 0 0 0 2px #0e0f12,inset 0 -3px 0 2px #e8892b}
+.ben{font-size:16px}
+.ben-ico{border-radius:0;border:0;background:#0e0f12;box-shadow:inset 0 0 0 2px #e8892b}
+.big{color:#ffc65a}
+.tag{background:#55575e;color:#efe9dc}
+.k{color:#c9ccd1}
+/* ---- fantasy scene layer (round 5) ---- */
+.backdrop{background-image:url(/_blob/6fb6dac6a7adda4bd7104aedfddcd776)}
+.backdrop::after{background:radial-gradient(ellipse at 50% 50%,rgba(12,12,16,.35) 35%,rgba(12,12,16,.82) 100%)}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.chain{position:absolute;top:0;width:14px;background:repeating-linear-gradient(180deg,#0e0f12 0 2px,#6b6e76 2px 9px,#0e0f12 9px 11px,#3d3e44 11px 16px);box-shadow:0 0 0 2px #0e0f12}
+.lantern{position:absolute;width:28px;height:40px;animation:flick 2.2s steps(3) infinite}
+.lantern::before{content:'';position:absolute;left:50%;top:55%;width:240px;height:240px;margin:-120px 0 0 -120px;background:radial-gradient(circle,rgba(255,170,60,.38),rgba(255,140,40,.08) 45%,transparent 70%)}
+.lantern svg{position:relative}
+@keyframes flick{50%{opacity:.82}}
+.rock{position:absolute;background:#2b2c31;box-shadow:inset 4px 4px 0 #55575e,inset -4px -4px 0 #16171a;clip-path:polygon(20% 0,80% 10%,100% 50%,70% 100%,30% 90%,0 40%);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.ember{position:absolute;bottom:-10px;width:4px;height:4px;background:#ffc65a;box-shadow:0 0 6px 2px rgba(255,150,50,.6);opacity:0;animation:rise 10s linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:.8}100%{transform:translate(50px,-920px);opacity:0}}
+.fog{position:absolute;left:-10%;right:-10%;bottom:-70px;height:300px;background:radial-gradient(ellipse at 30% 60%,rgba(205,210,220,.18),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(205,210,220,.14),transparent 55%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(6%)}}
+.plate{box-shadow:inset 0 0 0 3px #0e0f12,inset 0 0 0 6px #6b6e76,inset 0 0 0 9px #2b2c31,inset 0 0 0 12px #0e0f12,inset 0 14px 30px -10px rgba(255,160,60,.18)}
+@media (prefers-reduced-motion: reduce){.ember,.rock,.fog,.lantern{animation:none}}
+/* ---- night town theme (round 6) ---- */
+.backdrop{background-image:url(/_blob/b743073d76b426904e2696a36cfed99d)}
+.backdrop::after{background:radial-gradient(ellipse at 50% 45%,rgba(14,12,24,.2) 30%,rgba(14,12,24,.8) 100%)}
+.plate,.win{background-color:#1d1b26;background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 3px #0c0b12,inset 0 0 0 6px #5d5876,inset 0 0 0 9px #2c2a3a,inset 0 0 0 12px #0c0b12,inset 0 14px 30px -10px rgba(255,170,80,.2)}
+.box,.well,.card{background:#16151e;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #2f2c3e}
+.plan-on{background:#221c1a;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #e8892b}
+.seg{background:#24222f}
+.chip{background:#24222f}
+.chip-on{background:#36334a}
+.close{background:#36334a;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #24222f}
+.rule{background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.ben-ico{background:#0c0b12}
+.fog{background:radial-gradient(ellipse at 30% 60%,rgba(150,140,200,.16),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(150,140,200,.12),transparent 55%)}
+.rock{background:#2c2a3a;box-shadow:inset 4px 4px 0 #5d5876,inset -4px -4px 0 #14131b}
+</style>
+</helmet>
+<div class="screen">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="fx-layer" aria-hidden="true">
+    <div class="fog"></div>
+    <div class="rock" style="left: 22px; top: 300px; width: 54px; height: 40px"></div>
+    <div class="rock" style="left: 44px; top: 580px; width: 30px; height: 24px; animation-delay: -2s"></div>
+    <div class="rock" style="left: 1520px; top: 380px; width: 60px; height: 46px; animation-delay: -3s"></div>
+    <div class="rock" style="left: 1546px; top: 660px; width: 26px; height: 20px; animation-delay: -1s"></div>
+    <span class="ember" style="left: 2%; animation-duration: 9s"></span>
+    <span class="ember" style="left: 4.5%; animation-duration: 12s; animation-delay: -4s"></span>
+    <span class="ember" style="left: 7%; animation-duration: 10s; animation-delay: -7s"></span>
+    <span class="ember" style="left: 20%; animation-duration: 11s; animation-delay: -2s"></span>
+    <span class="ember" style="left: 38%; animation-duration: 13s; animation-delay: -9s"></span>
+    <span class="ember" style="left: 55%; animation-duration: 9s; animation-delay: -5s"></span>
+    <span class="ember" style="left: 72%; animation-duration: 12s; animation-delay: -1s"></span>
+    <span class="ember" style="left: 93%; animation-duration: 10s; animation-delay: -6s"></span>
+    <span class="ember" style="left: 95.5%; animation-duration: 11s; animation-delay: -3s"></span>
+    <span class="ember" style="left: 97.5%; animation-duration: 9s; animation-delay: -8s"></span>
+    <div class="chain" style="left: 236px; height: 74px"></div>
+    <div class="chain" style="left: 1350px; height: 74px"></div>
+    <div class="chain" style="left: 45px; height: 50px; width: 10px"></div>
+    <div class="lantern" style="left: 36px; top: 48px"><svg width="28" height="40" viewBox="0 0 7 10" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="1" fill="#55575e"></rect><rect x="1" y="1" width="5" height="1" fill="#2b2c31"></rect><rect x="1" y="2" width="5" height="6" fill="#0e0f12"></rect><rect x="2" y="3" width="3" height="4" fill="#ffc65a"></rect><rect x="3" y="4" width="1" height="2" fill="#fff1d0"></rect><rect x="1" y="8" width="5" height="1" fill="#2b2c31"></rect><rect x="2" y="9" width="3" height="1" fill="#55575e"></rect></svg></div>
+    <div class="chain" style="left: 1545px; height: 50px; width: 10px"></div>
+    <div class="lantern" style="left: 1536px; top: 48px"><svg width="28" height="40" viewBox="0 0 7 10" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="1" fill="#55575e"></rect><rect x="1" y="1" width="5" height="1" fill="#2b2c31"></rect><rect x="1" y="2" width="5" height="6" fill="#0e0f12"></rect><rect x="2" y="3" width="3" height="4" fill="#ffc65a"></rect><rect x="3" y="4" width="1" height="2" fill="#fff1d0"></rect><rect x="1" y="8" width="5" height="1" fill="#2b2c31"></rect><rect x="2" y="9" width="3" height="1" fill="#55575e"></rect></svg></div>
+  </div>
+  <div class="plate deco" style="left: 100px; top: 70px; width: 1400px; height: 790px; padding: 26px 34px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span class="serif" style="font-size: 28px; font-weight: 700; color: #fff1d0; letter-spacing: .08em">PREMIUM</span>
+        <span style="font-size: 13px; color: #a99a80">พรีเมียม · จ่ายได้ทั้ง Gold และ Silver</span>
+      </div>
+      <span style="margin-left: auto; font-size: 14px; color: #c9bfa8">สถานะ: <span style="color: #fff1d0">ยังไม่ได้เปิดใช้</span></span>
+      <button class="close" aria-label="ปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    </div>
+    <div class="rule"></div>
+
+    <div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: 420px minmax(0, 1fr) 380px; gap: 24px">
+      <!-- benefits -->
+      <div class="box" style="padding: 22px 22px 14px; display: flex; flex-direction: column">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 8px">
+          <div style="width: 120px; height: 120px; background: url(/_blob/4568b0ad4719defd649aa73de0014869) center/120px no-repeat; display: grid; place-items: center">
+            <div style="width: 70px; height: 70px; background: url(/_blob/8ac6fb8376e016e105fa202f40ea58b4) center/70px no-repeat"></div>
+          </div>
+          <span class="serif" style="font-size: 20px; font-weight: 700; color: #fff1d0; letter-spacing: .1em">STARBOUND PASS</span>
+        </div>
+        <div class="ben"><span class="ben-ico"><span class="num" style="font-size: 12px">EXP</span></span><div style="flex-grow: 1"><div>EXP ที่ได้รับ</div><div class="k" style="font-size: 12px">จากการล่ามอนทุกตัว</div></div><span class="big">+15%</span></div>
+        <div class="ben"><span class="ben-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e0cc" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6z M9 8a3 3 0 0 1 6 0"></path></svg></span><div style="flex-grow: 1"><div>อัตราดรอปมอน <span class="tag">เสนอ</span></div><div class="k" style="font-size: 12px">ของดรอปและวัสดุ</div></div><span class="big">+15%</span></div>
+        <div class="ben"><span class="ben-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e0cc" stroke-width="1.6" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9 M4 9v11h16V9 M4 9h16"></path></svg></span><div style="flex-grow: 1"><div>ภาษีวางขายในตลาด <span class="tag">เสนอ</span></div><div class="k" style="font-size: 12px">หักเมื่อขายของได้</div></div><span class="big">5% → 2%</span></div>
+        <div class="ben" style="border-bottom: 0"><span class="ben-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e0cc" stroke-width="1.6" aria-hidden="true"><path d="M7 7h11l-3-3 M17 17H6l3 3"></path></svg></span><div style="flex-grow: 1"><div>ภาษีเทรดระหว่างผู้เล่น <span class="tag">เสนอ</span></div><div class="k" style="font-size: 12px">หักจากฝั่งผู้ส่ง</div></div><span class="big">3% → 1%</span></div>
+      </div>
+
+      <!-- plans + payment -->
+      <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <span class="serif" style="font-size: 14px; font-weight: 700; color: #e8e0cc; letter-spacing: .08em">เลือกระยะเวลา</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+            <button class="box plan {{p.cls}}" onClick="{{p.pick}}">
+              <span class="serif" style="font-size: 30px; font-weight: 700; color: #fff1d0">{{p.days}}</span>
+              <span style="font-size: 13px; color: #a99a80">วัน</span>
+              <span class="num" style="font-size: 18px; color: #e9c98a">{{p.gold}} Gold</span>
+              <span style="font-size: 12px; color: #c9bfa8; min-height: 18px">{{p.note}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <span class="serif" style="font-size: 14px; font-weight: 700; color: #e8e0cc; letter-spacing: .08em; margin-top: 6px">จ่ายด้วย</span>
+        <div class="seg" role="group" aria-label="สกุลเงิน">
+          <button class="{{goldCls}}" onClick="{{payGold}}">Gold</button>
+          <button class="{{silverCls}}" onClick="{{paySilver}}">Silver</button>
+        </div>
+        <div class="box" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+          <div class="kv"><span class="k">ราคา</span><span class="num" style="font-size: 16px">{{price}}</span></div>
+          <div class="kv"><span class="k">มีอยู่</span><span class="num" style="font-size: 16px">{{have}}</span></div>
+          <div class="kv" style="border-bottom: 0"><span class="k">คงเหลือหลังซื้อ</span><span class="num" style="font-size: 16px; color: {{leftColor}}">{{left}}</span></div>
+          <button class="btn btn-main" style="margin-top: 10px">เปิดใช้พรีเมียม {{daysSel}} วัน</button>
+        </div>
+      </div>
+
+      <!-- market -->
+      <aside class="box" aria-label="ตลาด Gold" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span class="serif" style="font-size: 14px; font-weight: 700; color: #e8e0cc; letter-spacing: .08em">ราคา GOLD ตอนนี้</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+          <div class="box" style="padding: 10px 12px"><div class="k" style="font-size: 12px">ซื้อ 1 Gold</div><div class="num" style="font-size: 20px; color: #fff1d0">{{buy}}</div><div class="k" style="font-size: 11px">Silver</div></div>
+          <div class="box" style="padding: 10px 12px"><div class="k" style="font-size: 12px">ขาย 1 Gold</div><div class="num" style="font-size: 20px; color: #fff1d0">{{sell}}</div><div class="k" style="font-size: 11px">Silver</div></div>
+        </div>
+        <svg width="100%" height="90" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="กราฟราคา Gold 7 วัน">
+          <path d="M0 80 H300 M0 45 H300 M0 10 H300" stroke="rgba(232,224,204,.12)"></path>
+          <polyline points="{{spark}}" fill="none" stroke="#e8e0cc" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+        </svg>
+        <span class="k" style="font-size: 12px">7 วันล่าสุด · ลองเปลี่ยนสภาพตลาด:</span>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <sc-for list="{{markets}}" as="m" hint-placeholder-count="3">
+            <button class="chip {{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button>
+          </sc-for>
+        </div>
+        <div class="box" style="padding: 12px 14px; font-size: 14px; line-height: 1.6; margin-top: 4px">{{advice}}</div>
+        <p style="margin: auto 0 0; font-size: 12px; line-height: 1.6; color: #a99a80">ทุก 1 Gold ที่ถูกซื้อ ราคาขึ้น 2% (สูงสุด x10) และคืนตัวครึ่งหนึ่งทุก 24 ชม. — ตามสูตรใน economy.ts</p>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var PLANS = [ { id: "7", days: 7, gold: 90, note: "" }, { id: "30", days: 30, gold: 300, note: "ยอดนิยม" }, { id: "90", days: 90, gold: 800, note: "คุ้มสุด −11%" } ];
+var MARKETS = [ { id: "calm", label: "ตลาดปกติ", demand: 0 }, { id: "hot", label: "คนแห่ซื้อ Gold", demand: 30 }, { id: "spike", label: "Gold พุ่ง", demand: 56 } ];
+var HAVE_GOLD = 1240, HAVE_SILVER = 3482100;
+var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, s = this.state || {};
+    var planId = s.plan || "30", cur = s.cur || "gold", mid = s.market || "calm";
+    var plan = PLANS.find(function (p) { return p.id === planId; });
+    var market = MARKETS.find(function (m) { return m.id === mid; });
+    var mult = Math.min(10, Math.pow(1.02, market.demand));
+    var buy = 1100 * mult, sell = 900 * mult;
+    var priceN = cur === "gold" ? plan.gold : plan.gold * buy;
+    var haveN = cur === "gold" ? HAVE_GOLD : HAVE_SILVER;
+    var unit = cur === "gold" ? " Gold" : " Silver";
+    var base = [1.00, 1.03, 0.99, 1.05, 1.02, 1.04, 1.0];
+    var pts = base.map(function (b, i) {
+      var v = 1100 * b * (i === 6 ? mult : 1 + (mult - 1) * i / 8);
+      var y = 85 - Math.min(80, (v - 900) / 2600 * 80);
+      return (i * 50) + "," + y.toFixed(1);
+    }).join(" ");
+    var advice = mult > 1.3
+      ? "Gold ในตลาดแพงอยู่ (x" + mult.toFixed(2) + ") — จ่ายด้วย Gold ที่มีอยู่คุ้มกว่า หรือขาย Gold เป็น Silver ช่วงนี้ได้ราคาดี"
+      : "ตลาดปกติ — จ่ายด้วย Silver ได้โดยไม่เสียเปรียบ เก็บ Gold ไว้ซื้อสกินหรือกล่องการ์ด";
+    return {
+      plans: PLANS.map(function (p) { return Object.assign({}, p, { cls: p.id === planId ? "plan-on" : "", pick: function () { self.setState({ plan: p.id }); } }); }),
+      goldCls: cur === "gold" ? "on" : "", silverCls: cur === "silver" ? "on" : "",
+      payGold: function () { self.setState({ cur: "gold" }); }, paySilver: function () { self.setState({ cur: "silver" }); },
+      price: (cur === "silver" ? "≈ " : "") + fmt(priceN) + unit,
+      have: fmt(haveN) + unit,
+      left: fmt(haveN - priceN) + unit, leftColor: haveN - priceN < 0 ? "#ff6b5a" : "#e9dcc0",
+      daysSel: plan.days,
+      buy: fmt(buy), sell: fmt(sell), spark: pts,
+      markets: MARKETS.map(function (m) { return { label: m.label, cls: m.id === mid ? "chip-on" : "", pick: function () { self.setState({ market: m.id }); } }; }),
+      advice: advice
+    };
+  }
+}
+</script>
+</body>
+</html>

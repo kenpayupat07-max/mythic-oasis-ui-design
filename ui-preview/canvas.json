@@ -1,0 +1,46 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "BarythiaHud.dc.html": { "h": 900, "title": "A · HUD ในเกม (เมืองกลางคืน)", "w": 1600, "x": 0, "y": 0, "page": "main" },
+    "WorldMap.dc.html": { "h": 900, "title": "B · แผนที่โลก Barythia (กด M)", "is_interactive": true, "w": 1600, "x": 1680, "y": 0, "page": "main" },
+    "ZoneNetwork.dc.html": { "h": 900, "title": "C · แผนที่โซน: Valenhold Network", "is_interactive": true, "w": 1600, "x": 3360, "y": 0, "page": "main" },
+    "SkillTree.dc.html": { "h": 900, "title": "D · สกิล (ขั้น 1 · ขั้น 2 · ขั้นสูงล็อก)", "is_interactive": true, "w": 1600, "x": 5040, "y": 0, "page": "main" },
+    "Wiki.dc.html": { "h": 900, "title": "E · Wiki / Codex", "is_interactive": true, "w": 1600, "x": 6720, "y": 0, "page": "main" },
+    "Bestiary.dc.html": { "h": 900, "title": "F · สมุดมอนสเตอร์", "is_interactive": true, "w": 1600, "x": 0, "y": 1400, "page": "main" },
+    "CashShop.dc.html": { "h": 900, "title": "G · ร้านค้า เติม Gold + สกิน", "is_interactive": true, "w": 1600, "x": 1680, "y": 1400, "page": "main" },
+    "Premium.dc.html": { "h": 900, "title": "H · พรีเมียม (Gold / Silver)", "is_interactive": true, "w": 1600, "x": 3360, "y": 1400, "page": "main" },
+    "Refine.dc.html": { "h": 900, "title": "I · ตีบวก (+) · ค้อนแดง", "is_interactive": true, "w": 1600, "x": 5040, "y": 1400, "page": "main" },
+    "Inventory.dc.html": { "h": 900, "title": "J · กระเป๋า (Inventory 32 ช่อง × 4 แท็บ)", "is_interactive": true, "w": 1600, "x": 6720, "y": 1400, "page": "main" },
+    "Main.dc.html": { "h": 900, "title": "เก่า 1 · Ember Iron", "w": 1600, "x": 0, "y": 0, "page": "archive" },
+    "ChainCopper.dc.html": { "h": 900, "title": "เก่า 2 · Chain & Copper", "w": 1600, "x": 1680, "y": 0, "page": "archive" },
+    "GhostGlass.dc.html": { "h": 900, "title": "เก่า 3 · Ghost Glass", "w": 1600, "x": 3360, "y": 0, "page": "archive" }
+  },
+  "createdOnFiles": { "at": "2026-11-30T09:00:00Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas", "page": "main" },
+  "notes": {
+    "title": { "kind": "title1", "maxW": 8320, "text": "Mythic Oasis · UI Preview A–J (pixel art) — กด ▶ ที่แต่ละหน้าเพื่อลองกด", "w": 240, "x": 0, "y": -300, "page": "main" },
+    "title3": { "kind": "title1", "maxW": 4960, "text": "เก็บไว้ดู — ตัวเลือก HUD รอบแรก (ไม่ใช้แล้ว)", "w": 240, "x": 0, "y": -300, "page": "archive" }
+  },
+  "order": [
+    "BarythiaHud.dc.html",
+    "WorldMap.dc.html",
+    "ZoneNetwork.dc.html",
+    "SkillTree.dc.html",
+    "Wiki.dc.html",
+    "Bestiary.dc.html",
+    "CashShop.dc.html",
+    "Premium.dc.html",
+    "Refine.dc.html",
+    "Inventory.dc.html",
+    "Main.dc.html",
+    "ChainCopper.dc.html",
+    "GhostGlass.dc.html"
+  ],
+  "pages": [
+    { "id": "main", "name": "หน้าเกม A–I" },
+    { "id": "archive", "name": "เก่า (HUD รอบแรก)" }
+  ],
+  "title": "Mythic Oasis · UI Preview"
+}

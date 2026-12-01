@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>World Map Barythia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&amp;family=Pixelify+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffc65a}a:hover{color:#ffe6a8}
+.screen{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Kanit',sans-serif;color:#efe9dc;background:#0c0b12}
+.screen button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.backdrop{position:absolute;inset:0;background:url(/_blob/5eeecb7f9e0096b5f2baeb9cf21e2c3d) center/cover no-repeat;image-rendering:pixelated}
+.backdrop::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(14,12,24,.25) 30%,rgba(14,12,24,.85) 100%)}
+.px{font-family:'Pixelify Sans','Kanit',sans-serif}
+.win{position:absolute;background-color:#1d1b26;background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 3px #0c0b12,inset 0 0 0 6px #5d5876,inset 0 0 0 9px #2c2a3a,inset 0 0 0 12px #0c0b12,inset 0 14px 30px -10px rgba(255,170,80,.2);clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.win::before{content:'';position:absolute;inset:16px;pointer-events:none;background:linear-gradient(#8a8d94,#8a8d94) top left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) top right/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom right/6px 6px no-repeat}
+.rule{height:6px;flex-shrink:0;background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.well{background:#16151e;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #2f2c3e}
+.close{width:40px;height:40px;padding:0;display:grid;place-items:center;border:0;background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #24222f}
+.mapframe{position:relative;width:980px;height:732px;flex-shrink:0;box-shadow:0 0 0 3px #0c0b12,0 0 0 6px #5d5876,0 0 0 9px #0c0b12}
+.mapimg{display:block;width:100%;height:100%;filter:saturate(.85) brightness(.92)}
+.pin{position:absolute;width:30px;height:34px;margin:-30px 0 0 -15px;padding:0;background:transparent;border:0;display:grid;place-items:center;filter:drop-shadow(0 0 6px rgba(255,170,60,.85))}
+.pin-locked{filter:grayscale(1) brightness(.75)}
+.pin-sel::before{content:'';position:absolute;left:50%;top:60%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-shadow:0 0 0 3px #ffc65a;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.4);opacity:0}}
+.here{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;background:#e8892b;color:#1b1c20;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:6px 10px;background:transparent;border:0;text-align:left;font-size:15px}
+.row:hover{background:rgba(255,255,255,.04)}
+.row-on{background:rgba(232,137,43,.14);box-shadow:inset 3px 0 0 #e8892b;color:#ffc65a}
+.tag{font-size:12px;color:#c9ccd1;white-space:nowrap;font-family:'Pixelify Sans','Kanit',sans-serif}
+.lock{font-size:11px;padding:0 6px;background:#36334a;color:#c9ccd1}
+.btn{padding:10px 0;flex:1;border:0;font-size:15px}
+.btn-main{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #c4561c,inset 0 3px 0 2px #ffc65a}
+.btn-ghost{background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #24222f,inset 0 3px 0 2px #5d5876}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.thumb{height:180px;background-color:#100f16;background-size:cover;background-position:center;image-rendering:pixelated;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #2f2c3e;position:relative}
+.ember{position:absolute;bottom:-10px;width:4px;height:4px;background:#ffc65a;box-shadow:0 0 6px 2px rgba(255,150,50,.6);opacity:0;animation:rise 10s linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:.8}100%{transform:translate(50px,-920px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.ember,.pin-sel::before{animation:none}}
+</style>
+</helmet>
+<div class="screen">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+    <span class="ember" style="left: 1.5%; animation-duration: 9s"></span>
+    <span class="ember" style="left: 3%; animation-duration: 12s; animation-delay: -4s"></span>
+    <span class="ember" style="left: 97%; animation-duration: 10s; animation-delay: -6s"></span>
+    <span class="ember" style="left: 98.5%; animation-duration: 9s; animation-delay: -8s"></span>
+  </div>
+
+  <div class="win" style="left: 50px; top: 40px; width: 1500px; height: 820px; padding: 24px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span class="px" style="font-size: 30px; font-weight: 700; color: #ffc65a; text-shadow: 3px 3px 0 #0e0f12; letter-spacing: 1px">BARYTHIA</span>
+      <span style="font-size: 15px; color: #c9ccd1">ทวีปแตกกระจาย · แผนที่โลก [M]</span>
+      <span style="margin-left: auto; display: flex; gap: 14px; font-size: 13px; color: #c9ccd1; align-items: center">
+        <span style="display: flex; gap: 6px; align-items: center"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v12 M3 6h8 M2 10c0 3 3 5 5 5s5-2 5-5" fill="none" stroke="#ffc65a" stroke-width="2"></path></svg>ศาลสมอ (วาร์ปได้)</span>
+        <span style="display: flex; gap: 6px; align-items: center"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v12 M3 6h8 M2 10c0 3 3 5 5 5s5-2 5-5" fill="none" stroke="#8a8d94" stroke-width="2"></path></svg>ยังไม่ปลดล็อก</span>
+        <span style="display: flex; gap: 6px; align-items: center"><span style="width: 18px; border-top: 3px dashed #ffc65a"></span>เส้นทางหลัก</span>
+      </span>
+      <button class="close" aria-label="ปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    </div>
+    <div class="rule"></div>
+
+    <div style="flex-grow: 1; min-height: 0; display: flex; gap: 22px">
+      <div class="mapframe">
+        <img class="mapimg" src="/_blob/8f704a1b3a288ddad41aba51ebe9229f" alt="แผนที่ทวีป Barythia">
+        <svg style="position: absolute; inset: 0; width: 100%; height: 100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="53.3,84.1 22.6,70.2 15.8,33.3 18.1,12.1 45,27" fill="none" stroke="#ffc65a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="square" vector-effect="non-scaling-stroke"></polyline>
+        </svg>
+        <sc-for list="{{regions}}" as="r" hint-placeholder-count="15">
+          <button class="pin {{r.cls}}" style="left: {{r.x}}%; top: {{r.y}}%" aria-label="{{r.name}}" onClick="{{r.pick}}">
+            <svg width="22" height="26" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v12 M3 6h8 M2 10c0 3 3 5 5 5s5-2 5-5" fill="none" stroke="#0c0b12" stroke-width="4"></path><path d="M7 1v12 M3 6h8 M2 10c0 3 3 5 5 5s5-2 5-5" fill="none" stroke="#ffc65a" stroke-width="2"></path></svg>
+            <sc-if value="{{r.here}}" hint-placeholder-val="{{ false }}"><span class="here">คุณอยู่ที่นี่</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <aside class="well" aria-label="รายละเอียดภูมิภาค" style="flex-grow: 1; min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div class="thumb" style="background-image: url({{sel.img}})">
+          <sc-if value="{{sel.noImg}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: #8a8d94">ยังไม่มีภาพของภูมิภาคนี้</span></sc-if>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <span class="px" style="font-size: 21px; font-weight: 700; color: #ffc65a">{{sel.name}}</span>
+          <span class="tag" style="font-size: 14px; color: #efe9dc">{{sel.lv}}</span>
+        </div>
+        <span style="font-size: 14px; color: #c9ccd1; margin-top: -6px">{{sel.sub}}</span>
+        <sc-if value="{{sel.hasAreas}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <sc-for list="{{sel.areas}}" as="a" hint-placeholder-count="4">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 4px 8px; background: #100f16"><span>{{a.n}}</span><span class="tag">{{a.lv}}</span></div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="display: flex; gap: 8px">
+          <button class="btn btn-main" disabled="{{sel.locked}}">วาร์ปที่ศาลสมอ</button>
+          <button class="btn btn-ghost">ปักหมุดเส้นทาง</button>
+        </div>
+        <div class="rule"></div>
+        <div style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1px">
+          <sc-for list="{{regions}}" as="r" hint-placeholder-count="15">
+            <button class="row {{r.rowCls}}" onClick="{{r.pick}}">
+              <span>{{r.name}}</span>
+              <span style="display: flex; gap: 6px; align-items: center"><sc-if value="{{r.locked}}" hint-placeholder-val="{{ false }}"><span class="lock">ล็อก</span></sc-if><span class="tag">{{r.lv}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; color: #8a8d94">ภาพประกอบจาก #visual-art · จับคู่กับภูมิภาคชั่วคราว</span>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var IMG = { castle: "/_blob/338745287409ed96907b3ee2ff62f290", ruins: "/_blob/5eeecb7f9e0096b5f2baeb9cf21e2c3d", swamp: "/_blob/edfe396299e5d9e9e83ac755e78c51f2", bell: "/_blob/64470e11bf2f5855ba5af0e87e5b1135", night: "/_blob/b743073d76b426904e2696a36cfed99d", camp: "/_blob/ecdd92261ac4dfb10d4cbfdc1ba52800" };
+var REGIONS = [
+  { id: "valenhold", name: "Valenhold", sub: "The Capital · เมืองหลวงที่ถูกล่ามด้วยโซ่", lv: "Lv 1–25", x: 53.3, y: 84.1, open: true, here: true, img: IMG.castle,
+    areas: [ { n: "The Pioneer's Gateway", lv: "Lv 1–10" }, { n: "Willow Outskirts (ชานเมือง)", lv: "Lv 1–15" }, { n: "Grand Metropolitan Network", lv: "Lv 1–25" }, { n: "Chain-Way Station", lv: "สถานีกว้านโซ่" } ] },
+  { id: "anchor", name: "Anchor Point Zero", sub: "เสาสมอศูนย์กลางของทวีป", lv: "Lv [?]", x: 57.4, y: 49, open: true, img: IMG.ruins },
+  { id: "sand", name: "The Sinking Sand-Sea", sub: "Low Sunken Basin", lv: "Lv [?]", x: 22.6, y: 70.2, open: true, img: IMG.camp },
+  { id: "dust", name: "Dust Anchor", sub: "ศาลสมอกลางผืนทราย", lv: "Lv [?]", x: 16.5, y: 79.6, open: true },
+  { id: "crags", name: "The Iron Crags", sub: "High Mountainous Mines", lv: "Lv [?]", x: 15.8, y: 33.3, open: false },
+  { id: "frost", name: "The Fading Frostlands", sub: "High Glaciers", lv: "Lv [?]", x: 18.1, y: 12.1, open: false },
+  { id: "outpost", name: "Frost-Lock Outpost", sub: "", lv: "Lv [?]", x: 35.6, y: 18.9, open: false },
+  { id: "chasm", name: "The Chasm of the Forgotten", sub: "หอคอยแตกที่ถูกโซ่รั้งไว้", lv: "Lv [?]", x: 45, y: 27, open: false, img: IMG.ruins },
+  { id: "hamlet", name: "Cliff-Rope Hamlet", sub: "", lv: "Lv [?]", x: 66.4, y: 14.8, open: false },
+  { id: "drift", name: "The Driftlands", sub: "", lv: "Lv [?]", x: 87.2, y: 9.4, open: false },
+  { id: "fringe", name: "Rope-Bound Fringe Village", sub: "หมู่บ้านเกาะลอยต่อกันด้วยสะพานเชือก", lv: "Lv [?]", x: 86.5, y: 42, open: false, img: IMG.swamp },
+  { id: "marches", name: "The Tilted Marches", sub: "", lv: "Lv [?]", x: 79.5, y: 53, open: false },
+  { id: "tether", name: "Mourning-Tether", sub: "Rups Bound", lv: "Lv [?]", x: 87.5, y: 60, open: false },
+  { id: "arbor", name: "The Whisperwood Arbor", sub: "ป่าหนองน้ำมีมอสห้อย", lv: "Lv [?]", x: 80.4, y: 66.3, open: false, img: IMG.swamp },
+  { id: "coast", name: "Mourning Coast", sub: "วิหารระฆังแห่งการไว้อาลัย", lv: "Lv [?]", x: 65.5, y: 88.7, open: false, img: IMG.bell }
+];
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, cur = (this.state && this.state.sel) || "valenhold";
+    var regions = REGIONS.map(function (r) {
+      return Object.assign({}, r, {
+        locked: !r.open, cls: (r.open ? "" : "pin-locked") + (r.id === cur ? " pin-sel" : ""),
+        rowCls: r.id === cur ? "row-on" : "", pick: function () { self.setState({ sel: r.id }); }
+      });
+    });
+    var s = REGIONS.find(function (r) { return r.id === cur; }) || REGIONS[0];
+    return { regions: regions, sel: Object.assign({}, s, {
+      img: s.img || "", noImg: !s.img, locked: !s.open, areas: s.areas || [], hasAreas: !!s.areas,
+      sub: s.sub || (s.open ? "เปิดให้เดินทาง" : "ยังไม่ปลดล็อก")
+    }) };
+  }
+}
+</script>
+</body>
+</html>

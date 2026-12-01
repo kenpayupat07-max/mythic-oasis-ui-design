@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Inventory screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&amp;family=Pixelify+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffc65a}a:hover{color:#ffe6a8}
+.screen{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Kanit',sans-serif;color:#efe9dc;background:#0c0b12 url(/_blob/3cf3a0ae5948503865720cb170204a7a) center/cover no-repeat;image-rendering:pixelated}
+.screen button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.screen button:disabled{opacity:.4;cursor:not-allowed}
+.px{font-family:'Pixelify Sans','Kanit',sans-serif}
+.win{background-color:#1d1b26;background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 5px #5d5876,inset 0 0 0 7px #2c2a3a,inset 0 0 0 9px #0c0b12;clip-path:polygon(0 5px,3px 5px,3px 3px,5px 3px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 3px) calc(100% - 5px),calc(100% - 3px) calc(100% - 3px),calc(100% - 5px) calc(100% - 3px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 5px),0 calc(100% - 5px))}
+.rule{height:6px;flex-shrink:0;background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.close{width:34px;height:34px;padding:0;display:grid;place-items:center;border:0;background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #24222f}
+.slot{position:relative;width:48px;height:48px;padding:0;border:0;display:grid;place-items:center;background:#100f16;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 3px #36334a}
+.slot:hover{box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 3px #8a8d94}
+.slot-on{box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #e8892b!important;background:#221c1a}
+.slot img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}
+.eq{width:50px;height:50px}
+.eq-empty{color:#4a4660;font-size:10px;line-height:1.1;text-align:center;padding:2px}
+.cnt{position:absolute;right:3px;bottom:1px;font-family:'Pixelify Sans',monospace;font-size:12px;color:#efe9dc;text-shadow:1px 1px 0 #0c0b12,-1px -1px 0 #0c0b12}
+.ref{position:absolute;left:3px;top:1px;font-family:'Pixelify Sans',monospace;font-size:11px;color:#ffc65a;text-shadow:1px 1px 0 #0c0b12}
+.rar{position:absolute;right:2px;top:2px;width:7px;height:7px}
+.red{position:absolute;left:2px;bottom:2px;width:9px;height:9px;background:#ff6b5a;box-shadow:0 0 0 1px #0c0b12}
+.ptab{flex:1;padding:7px 4px;border:0;background:#24222f;color:#c9ccd1;font-size:13px;box-shadow:inset 0 0 0 2px #0c0b12}
+.ptab:hover{color:#ffc65a}
+.ptab-on{background:#36334a;color:#ffc65a;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #e8892b}
+.btn{padding:7px 12px;border:0;font-size:14px}
+.btn-main{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #c4561c,inset 0 2px 0 2px #ffc65a}
+.btn-ghost{background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #24222f,inset 0 2px 0 2px #5d5876}
+.k{color:#c9ccd1}
+.layer{position:absolute;inset:0;background-repeat:no-repeat;image-rendering:pixelated;animation:idle .9s steps(8) infinite}
+@keyframes idle{from{background-position-x:0}to{background-position-x:var(--endx)}}
+.mon{position:absolute;width:96px;height:96px;background:url(/_blob/293a12cc9cb99eb59153c4fb06cbf7d6) 0 -768px/384px 960px no-repeat;image-rendering:pixelated;animation:matk .55s steps(4) infinite}
+@keyframes matk{from{background-position-x:0}to{background-position-x:-384px}}
+.dmg{position:absolute;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;color:#ffc65a;text-shadow:2px 2px 0 #3a1a08,0 0 8px rgba(255,140,40,.6);animation:pop 1.2s ease-out infinite}
+@keyframes pop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+.bar{position:relative;height:12px;background:#0c0b12;box-shadow:0 0 0 2px #0c0b12,0 0 0 3px #5d5876}
+.range{width:100%;accent-color:#e8892b}
+@media (prefers-reduced-motion: reduce){.layer,.mon,.dmg{animation:none}}
+</style>
+</helmet>
+<div class="screen">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 35% 50%, transparent 40%, rgba(14,12,24,.55) 100%)"></div>
+
+  <!-- gameplay: hero fighting on the left -->
+  <div style="position: absolute; left: 470px; top: 400px; width: 136px; height: 136px" role="img" aria-label="Kaelen กำลังสู้กับด้วงตะปูสนิม">
+    <div class="layer" style="background-image: url(/_blob/673b3455c15acde9bf326167ea150163); background-size: 1088px auto; --endx: -1088px"></div>
+    <div class="layer" style="background-image: url(/_blob/df412f74c8184dcc47b1dd9a9fbc1002); background-size: 1088px auto; --endx: -1088px"></div>
+    <div class="layer" style="background-image: url(/_blob/196adb5eee954fd461d62a6fa7b230cf); background-size: 1088px auto; --endx: -1088px"></div>
+    <div class="layer" style="background-image: url(/_blob/fb675c7d0471fadf9e61e204f4187b54); background-size: 1088px auto; --endx: -1088px"></div>
+  </div>
+  <div style="position: absolute; left: 488px; top: 384px; width: 100px; text-align: center"><span class="px" style="font-size: 13px; color: #ffe6a8; text-shadow: 1px 1px 0 #0c0b12">Kaelen</span></div>
+  <div class="mon" style="left: 640px; top: 440px" aria-hidden="true"></div>
+  <span class="dmg" style="left: 660px; top: 410px" aria-hidden="true">-58</span>
+  <span class="dmg" style="left: 700px; top: 395px; font-size: 20px; animation-delay: -.6s" aria-hidden="true">-41</span>
+  <div style="position: absolute; left: 640px; top: 430px; width: 96px" aria-hidden="true"><div class="bar" style="height: 6px"><div style="width: 62%; height: 100%; background: #c4561c"></div></div></div>
+
+  <!-- mini HUD (fades with the opacity slider) -->
+  <div class="win" style="position: absolute; left: 16px; top: 16px; width: 330px; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; opacity: {{op}}">
+    <div style="display: flex; justify-content: space-between"><span class="px" style="font-size: 15px; color: #ffc65a">Kaelen · Lv 24</span><span style="font-size: 12px" class="k">Swordsman</span></div>
+    <div class="bar"><div style="width: 78%; height: 100%; background: #c4561c"></div></div>
+    <div class="bar"><div style="width: 62%; height: 100%; background: #3f72b8"></div></div>
+  </div>
+  <div class="win" style="position: absolute; left: 260px; bottom: 16px; padding: 12px; display: flex; gap: 4px; opacity: {{op}}">
+    <sc-for list="{{hot}}" as="h" hint-placeholder-count="8"><div class="slot" style="width: 44px; height: 44px"><span class="ref" style="color: #c9ccd1">{{h}}</span></div></sc-for>
+  </div>
+
+  <!-- inventory docked right -->
+  <section class="win" aria-label="กระเป๋า" style="position: absolute; right: 12px; top: 12px; width: 470px; height: 876px; padding: 18px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; opacity: {{op}}">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 48px; height: 48px; background: #0c0b12 url(/_blob/673b3455c15acde9bf326167ea150163) -21px -14px/1088px auto no-repeat; box-shadow: inset 0 0 0 2px #e8892b; image-rendering: pixelated"></div>
+      <div style="display: flex; flex-direction: column">
+        <span class="k" style="font-size: 12px">Kaelen</span>
+        <span class="px" style="font-size: 22px; font-weight: 700; color: #ffc65a; line-height: 1">INVENTORY</span>
+      </div>
+      <span class="px k" style="margin-left: auto; font-size: 13px">น้ำหนัก {{weight}}</span>
+      <button class="close" aria-label="ปิดกระเป๋า"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    </div>
+    <div class="rule"></div>
+
+    <!-- equipment -->
+    <div style="display: flex; gap: 10px; align-items: stretch">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{eqLeft}}" as="e" hint-placeholder-count="5">
+          <button class="slot eq {{e.cls}}" onClick="{{e.pick}}" aria-label="{{e.label}}: {{e.itemName}}">
+            <sc-if value="{{e.has}}" hint-placeholder-val="{{ false }}"><sc-if value="{{e.img}}" hint-placeholder-val="{{ false }}"><img src="{{e.img}}" alt=""></sc-if><sc-if value="{{e.svg}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="{{e.svg}}" fill="{{e.color}}" stroke="#0c0b12" stroke-width="1.3"></path></svg></sc-if><span class="ref">{{e.refText}}</span></sc-if>
+            <sc-if value="{{e.empty}}" hint-placeholder-val="{{ true }}"><span class="eq-empty">{{e.label}}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex-grow: 1; position: relative; background: #100f16; box-shadow: inset 0 0 0 2px #0c0b12, inset 0 0 0 3px #2c2a3a; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 6px">
+        <div style="position: relative; width: 136px; height: 136px; margin-top: 18px" role="img" aria-label="ตัวละครที่สวมอุปกรณ์">
+          <div class="layer" style="background-image: url(/_blob/673b3455c15acde9bf326167ea150163); background-size: 1088px auto; --endx: -1088px"></div>
+          <div class="layer" style="background-image: url(/_blob/df412f74c8184dcc47b1dd9a9fbc1002); background-size: 1088px auto; --endx: -1088px"></div>
+          <div class="layer" style="background-image: url(/_blob/196adb5eee954fd461d62a6fa7b230cf); background-size: 1088px auto; --endx: -1088px"></div>
+          <sc-if value="{{hasWeapon}}" hint-placeholder-val="{{ true }}"><div class="layer" style="background-image: url(/_blob/fb675c7d0471fadf9e61e204f4187b54); background-size: 1088px auto; --endx: -1088px"></div></sc-if>
+        </div>
+        <div style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 13px">
+          <span class="k">ATK</span><span class="px" style="text-align: right">{{atk}}</span>
+          <span class="k">DEF</span><span class="px" style="text-align: right">{{def}}</span>
+          <span class="k">ใส่อยู่</span><span class="px" style="text-align: right">{{eqCount}} / 10</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{eqRight}}" as="e" hint-placeholder-count="5">
+          <button class="slot eq {{e.cls}}" onClick="{{e.pick}}" aria-label="{{e.label}}: {{e.itemName}}">
+            <sc-if value="{{e.has}}" hint-placeholder-val="{{ false }}"><sc-if value="{{e.img}}" hint-placeholder-val="{{ false }}"><img src="{{e.img}}" alt=""></sc-if><sc-if value="{{e.svg}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="{{e.svg}}" fill="{{e.color}}" stroke="#0c0b12" stroke-width="1.3"></path></svg></sc-if><span class="ref">{{e.refText}}</span><sc-if value="{{e.red}}" hint-placeholder-val="{{ false }}"><span class="red"></span></sc-if></sc-if>
+            <sc-if value="{{e.empty}}" hint-placeholder-val="{{ true }}"><span class="eq-empty">{{e.label}}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 14px; align-items: center; font-size: 14px">
+      <span style="display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="5" height="7" fill="#c9a253"></rect><rect x="0" y="1" width="7" height="5" fill="#c9a253"></rect><rect x="2" y="2" width="3" height="3" fill="#ffe6a8"></rect></svg><span class="px">1,240</span></span>
+      <span style="display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="5" height="7" fill="#8a8d94"></rect><rect x="0" y="1" width="7" height="5" fill="#8a8d94"></rect><rect x="2" y="2" width="3" height="3" fill="#e6e8ea"></rect></svg><span class="px">48,200</span></span>
+      <span class="k" style="margin-left: auto; font-size: 13px">ช่องว่าง {{free}} / 32</span>
+    </div>
+
+    <div role="tablist" aria-label="หมวดกระเป๋า" style="display: flex; gap: 3px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" class="ptab {{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(8, 48px); gap: 4px; justify-content: center">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="32">
+        <button class="slot {{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.label}}">
+          <sc-if value="{{c.img}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt=""></sc-if>
+          <sc-if value="{{c.svg}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="{{c.svg}}" fill="{{c.color}}" stroke="#0c0b12" stroke-width="1.3"></path></svg></sc-if>
+          <sc-if value="{{c.refText}}" hint-placeholder-val="{{ false }}"><span class="ref">{{c.refText}}</span></sc-if>
+          <sc-if value="{{c.countText}}" hint-placeholder-val="{{ false }}"><span class="cnt">{{c.countText}}</span></sc-if>
+          <sc-if value="{{c.rarColor}}" hint-placeholder-val="{{ false }}"><span class="rar" style="background: {{c.rarColor}}"></span></sc-if>
+          <sc-if value="{{c.red}}" hint-placeholder-val="{{ false }}"><span class="red"></span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="flex-grow: 1; min-height: 0; padding: 10px 12px; background: #100f16; box-shadow: inset 0 0 0 2px #0c0b12, inset 0 0 0 3px #2c2a3a; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: baseline; gap: 8px">
+        <span style="font-size: 16px; font-weight: 600; color: #ffc65a">{{info.name}}</span>
+        <span class="k" style="font-size: 12px">{{info.type}}</span>
+      </div>
+      <span style="font-size: 13px; line-height: 1.5; flex-grow: 1">{{info.desc}}</span>
+      <div style="display: flex; gap: 6px; justify-content: flex-end">
+        <sc-if value="{{info.canEquip}}" hint-placeholder-val="{{ false }}"><button class="btn btn-main" onClick="{{info.equip}}">สวมใส่</button></sc-if>
+        <sc-if value="{{info.canUnequip}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{info.unequip}}">ถอด</button></sc-if>
+        <sc-if value="{{info.canUse}}" hint-placeholder-val="{{ false }}"><button class="btn btn-main" onClick="{{info.use}}">ใช้</button></sc-if>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px">
+      <label for="ui-op" style="font-size: 13px; white-space: nowrap" class="k">ความทึบ UI</label>
+      <input id="ui-op" class="range" type="range" min="25" max="100" step="5" value="{{opVal}}" onChange="{{setOp}}">
+      <span class="px" style="font-size: 13px; width: 40px; text-align: right">{{opVal}}%</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var P = {
+  bottle: "M10 3h4v4l3 4v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8l3-4z",
+  scroll: "M6 4h11a2 2 0 0 1 2 2v1H8v11a2 2 0 0 1-4 0V6a2 2 0 0 1 2-2z M8 7h11v11a2 2 0 0 1-2 2H6",
+  ore: "M5 14l3-7 6-2 5 5-2 8-8 2z",
+  shard: "M12 3l5 6-5 12-5-12z",
+  dust: "M7 15a3 3 0 1 0 0.01 0z M14 9a3 3 0 1 0 0.01 0z M16 16a2.5 2.5 0 1 0 0.01 0z",
+  coin: "M12 4a8 8 0 1 0 0.01 0z",
+  feather: "M18 3c-6 1-11 6-12 13l-2 5 2-1c7-1 11-7 12-12z",
+  claw: "M6 20c0-7 3-12 9-15-2 4-3 8-2 12 1-3 3-5 6-6-2 3-3 6-3 9z",
+  hide: "M5 5h14l-2 4 2 5-3 5H8l-3-5 2-5z",
+  plate: "M7 4h10l1 4-1 12H7L6 8z",
+  shell: "M4 15a8 7 0 0 1 16 0z M8 9l2-3 M12 8V5 M16 9l-2-3",
+  cloth: "M6 4l6 3 6-3 2 6-3 1v9H7v-9l-3-1z",
+  helm: "M4 15a8 8 0 0 1 16 0v3H4z M12 5v3",
+  boots: "M7 3h5v10l7 3v4H5V3z",
+  ring: "M12 6a6 6 0 1 0 0.01 0z M9 3h6l-3 3z",
+  neck: "M5 4c0 7 3 10 7 10s7-3 7-10 M12 14v3 M10 17h4v4h-4z",
+  cape: "M7 3h10l3 18-8-3-8 3z",
+  glove: "M7 21v-9l-2-4 2-1 2 3V4h2v6V3h2v7V4h2v8l2-3 2 1-3 7v4z",
+  box: "M4 8h16v12H4z M4 8l3-4h10l3 4 M12 8v12",
+  ticket: "M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z",
+  wing: "M12 18C9 12 5 11 2 6c3 1 5 1 7 2-2-2-2-4-2-6 3 3 5 7 5 16z M12 18c3-6 7-7 10-12-3 1-5 1-7 2 2-2 2-4 2-6-3 3-5 7-5 16z",
+  digit: "M5 6h14v12H5z M9 9h2v6 M13 9h3v3h-3v3h3"
+};
+var RAR = { N: "", R: "#7fa6c4", SR: "#b48ee0", SSR: "#ffc65a" };
+var ITEMS = {
+  sword: { name: "ดาบฝึกหัด", type: "อาวุธ · มือขวา", slot: "weaponR", img: "/_blob/11c5cee6e416ef8669103c7eeac169d9", ref: 4, atk: 18, desc: "อาวุธเริ่มต้นของนักดาบ" },
+  katana: { name: "ดาบคาตานะ", type: "อาวุธ · มือขวา", slot: "weaponR", img: "/_blob/64f016532773d77963e5711d8cc54561", ref: 6, atk: 0, desc: "ดาบคาตานะของ Samurai · ใช้ได้เฉพาะ Samurai · ยังไม่มีค่าสถานะ" },
+  hammer: { name: "ค้อนศึก", type: "อาวุธ · มือขวา", slot: "weaponR", img: "/_blob/4d455e92a675b59ff11907856ea8db7d", ref: 2, atk: 0, desc: "ค้อนศึกของ Paladin · ใช้ได้เฉพาะ Paladin · ยังไม่มีค่าสถานะ" },
+  axes: { name: "ขวานคู่", type: "อาวุธ · มือขวา", slot: "weaponR", img: "/_blob/8a50c98e8d13d3c9e707e191f362d9e8", ref: 0, atk: 0, desc: "ขวานคู่ของ Berserker · ใช้ได้เฉพาะ Berserker · ยังไม่มีค่าสถานะ" },
+  shield: { name: "โล่ไม้เสริมเหล็ก", type: "มือซ้าย", slot: "weaponL", img: "/_blob/2b34b693542c9a47b954cec56c12a481", ref: 5, red: true, def: 0, desc: "โล่ของ Knight และ Paladin · สวมที่มือซ้าย · ติดค้อนแดง (ตีบวกต่อไม่ได้)" },
+  helmet: { name: "หมวกหนัง", type: "หมวก", slot: "head", svg: P.helm, color: "#8a6a44", ref: 2, def: 4, desc: "หมวกหนังกันกระแทกเบื้องต้น (ตัวอย่าง)" },
+  leather: { name: "ชุดหนังต้านลมฟ้า", type: "ชุด", slot: "body", svg: P.cloth, color: "#6e5a44", ref: 0, def: 8, desc: "เสื้อโค้ตหนังจากหนังกิ้งก่าตีนตะขอ ถ่วงชายเสื้อด้วยลูกตุ้มตะกั่ว ไม่ให้ปลิวบังตาในพื้นที่ไร้น้ำหนัก" },
+  plate: { name: "เกราะเหล็กอาลัย", type: "ชุด", slot: "body", svg: P.plate, color: "#55575e", ref: 0, def: 14, desc: "เกราะเหล็กตีมือหนาหนัก ตอกหมุดหยาบ พันโซ่เสริมข้อต่อ (จาก itemization catalog)" },
+  boots: { name: "รองเท้าเดินทาง", type: "รองเท้า", slot: "feet", svg: P.boots, color: "#5a3d2b", ref: 3, def: 3, desc: "รองเท้าหนังเดินทางไกล (ตัวอย่าง)" },
+  cape: { name: "ผ้าคลุมศิลาจารึก", type: "ผ้าคลุม", slot: "cape", svg: P.cape, color: "#3a3646", ref: 0, def: 2, desc: "ผ้าคลุมสีเถ้า เย็บกระเป๋าเล็ก ๆ ไว้ซ่อนแผ่นศิลาสลักชื่อ (จาก itemization catalog)" },
+  ring: { name: "แหวนเหล็กสลักนาม", type: "แหวน", slot: "ring", svg: P.ring, color: "#a3a7ad", ref: 0, desc: "แหวนสลักชื่อเจ้าของ (ตัวอย่าง)" },
+  neck: { name: "สร้อยสมอเงิน", type: "สร้อย", slot: "neck", svg: P.neck, color: "#c9ccd1", ref: 0, desc: "จี้รูปสมอเล็ก ๆ (ตัวอย่าง)" },
+  gloves: { name: "ถุงมือหนัง", type: "ถุงมือ", slot: "gloves", svg: P.glove, color: "#85593a", ref: 0, def: 1, desc: "ถุงมือหนังกันมีดบาด (ตัวอย่าง)" },
+  hpS: { name: "ขวดเลือดเล็ก", type: "ใช้แล้วหมด", svg: P.bottle, color: "#c4561c", use: true, desc: "ฟื้น HP 70 · ราคา 30 Silver" },
+  hpM: { name: "ขวดเลือดกลาง", type: "ใช้แล้วหมด", svg: P.bottle, color: "#e0603a", use: true, desc: "ฟื้น HP 250 · ราคา 120 Silver" },
+  hpL: { name: "ขวดเลือดใหญ่", type: "ใช้แล้วหมด", svg: P.bottle, color: "#ff6b5a", use: true, desc: "ฟื้น HP 600 · ราคา 300 Silver" },
+  mpS: { name: "ขวดมานาเล็ก", type: "ใช้แล้วหมด", svg: P.bottle, color: "#3f72b8", use: true, desc: "ฟื้น MP 20 · ราคา 40 Silver" },
+  mpM: { name: "ขวดมานากลาง", type: "ใช้แล้วหมด", svg: P.bottle, color: "#5b93d6", use: true, desc: "ฟื้น MP 60 · ราคา 150 Silver" },
+  mpL: { name: "ขวดมานาใหญ่", type: "ใช้แล้วหมด", svg: P.bottle, color: "#8fb8ee", use: true, desc: "ฟื้น MP 150 · ราคา 380 Silver" },
+  warp: { name: "ใบวาร์ปกลับเมือง", type: "ใช้แล้วหมด", svg: P.scroll, color: "#d9c7a0", use: true, desc: "วาร์ปกลับเมืองทันที" },
+  oriN: { name: "Ori ธรรมดา", type: "วัสดุตีบวก", svg: P.ore, color: "#8a8d94", desc: "ใช้ตีบวกที่ช่างตีเหล็ก · 100 Silver" },
+  oriG: { name: "Ori เทพ", type: "วัสดุตีบวก", svg: P.ore, color: "#ffc65a", desc: "เพิ่มโอกาสตีบวกสำเร็จ · 1,000 Silver" },
+  dust: { name: "ผงความทรงจำจาง", type: "ของมอนสเตอร์", svg: P.dust, color: "#e6e8ea", desc: "ดรอปจากละอองลืม · วัตถุดิบเริ่มต้นสายหลอมหิน" },
+  rag: { name: "เศษผ้าเปื่อย", type: "ของมอนสเตอร์", svg: P.cloth, color: "#8a8170", desc: "ดรอปจากละอองลืม" },
+  token: { name: "เหรียญเหล็กสลัก", type: "ของมอนสเตอร์", svg: P.coin, color: "#a3a7ad", desc: "ดรอปจากละอองลืม" },
+  rust: { name: "เศษเหล็กสนิม", type: "ของมอนสเตอร์", svg: P.shard, color: "#a0522d", desc: "ดรอปจากด้วงตะปูสนิม · วัตถุดิบสายตีเหล็ก" },
+  shell: { name: "กระดองตะปู", type: "ของมอนสเตอร์", svg: P.shell, color: "#7a4a2a", desc: "ดรอปจากด้วงตะปูสนิม · ขายร้านหรือทำเกราะต้น" },
+  feather: { name: "ขนอีกาสีเถ้า", type: "ของมอนสเตอร์", svg: P.feather, color: "#55575e", desc: "ดรอปจากอีกาขานชื่อ" },
+  tag: { name: "ป้ายชื่อเหล็กหลงทาง", type: "ของเควส", svg: P.ticket, color: "#8a8d94", desc: "ส่งเควสเพิ่มชื่อเสียงสมาคมนักบุกเบิก · ดรอปจากอีกาขานชื่อ" },
+  claw: { name: "กรงเล็บตะขอ", type: "ของมอนสเตอร์", svg: P.claw, color: "#c9ccd1", desc: "ดรอปจากกิ้งก่าตีนตะขอ · วัตถุดิบคราฟต์รองเท้ากันลอย" },
+  scale: { name: "หนังเกล็ดหิน", type: "ของมอนสเตอร์", svg: P.hide, color: "#5d5876", desc: "ดรอปจากกิ้งก่าตีนตะขอ" },
+  starOutfit: { name: "ชุดราตรีแห่งดวงดาว", type: "แฟชั่น · SSR", svg: P.cloth, color: "#3a4a8a", rar: "SSR", desc: "ผ้าคลุมดำโรยดาว เปล่งแสงจาง ๆ ตอนกลางคืน · ใส่ทับชุดจริงได้" },
+  moonWing: { name: "ปีกเงาจันทร์", type: "แฟชั่น · ปีก · SR", svg: P.wing, color: "#e8e0cc", rar: "SR", desc: "ปีกสีครีมลายเส้นแกะสลัก มีดาวลอยรอบ ๆ" },
+  emberDmg: { name: "สกินตัวเลขดาเมจ: ถ่านไฟ", type: "แฟชั่น · R", svg: P.digit, color: "#e8892b", rar: "R", desc: "ตัวเลขเรืองแสงส้ม มีประกายไฟตอนคริ" },
+  cardBox: { name: "กล่องการ์ดดวงดาว", type: "แคช", svg: P.box, color: "#7a5a9a", desc: "สุ่มการ์ดค่าสถานะ 1 ใบ" },
+  premium: { name: "ตั๋วพรีเมียม 30 วัน", type: "แคช", svg: P.ticket, color: "#ffc65a", rar: "SSR", use: true, desc: "EXP +15% · ดรอป +15% · ลดภาษีตลาด/เทรด" }
+};
+var TABS = [
+  { id: "equip", label: "สวมใส่" },
+  { id: "use", label: "ใช้แล้วหมด" },
+  { id: "etc", label: "วัสดุ · ETC" },
+  { id: "cash", label: "แคช · แฟชั่น" }
+];
+var BAG0 = {
+  equip: ["katana", "hammer", "axes", "shield", "plate", "cape", "ring", "neck", "gloves"],
+  use: [["hpS", 42], ["hpM", 18], ["hpL", 5], ["mpS", 30], ["mpM", 9], ["mpL", 2], ["warp", 3]],
+  etc: [["oriN", 24], ["oriG", 3], ["dust", 57], ["rag", 12], ["token", 8], ["rust", 31], ["shell", 6], ["feather", 19], ["tag", 2], ["claw", 4], ["scale", 7]],
+  cash: [["starOutfit", 1], ["moonWing", 1], ["emberDmg", 1], ["cardBox", 2], ["premium", 1]]
+};
+var EQ0 = { weaponR: "sword", head: "helmet", body: "leather", feet: "boots" };
+var LEFT = [["head", "หมวก"], ["neck", "สร้อย"], ["body", "ชุด"], ["gloves", "ถุงมือ"], ["feet", "รองเท้า"]];
+var RIGHT = [["weaponR", "อาวุธขวา"], ["weaponL", "อาวุธซ้าย"], ["cape", "ผ้าคลุม"], ["ring1", "แหวน 1"], ["ring2", "แหวน 2"]];
+class Component extends DCLogic {
+  st() {
+    var s = this.state || {};
+    return { tab: s.tab || "equip", sel: s.sel || null, eq: s.eq || EQ0, bag: s.bag || BAG0, op: s.op == null ? 92 : s.op };
+  }
+  renderVals() {
+    var self = this, S = this.st();
+    var equip = function (id) {
+      var c = self.st(), it = ITEMS[id], eq = Object.assign({}, c.eq), list = c.bag.equip.slice();
+      var slot = it.slot === "ring" ? (!eq.ring1 ? "ring1" : !eq.ring2 ? "ring2" : "ring1") : it.slot;
+      var prev = eq[slot]; eq[slot] = id; list.splice(list.indexOf(id), 1); if (prev) list.push(prev);
+      self.setState({ eq: eq, bag: Object.assign({}, c.bag, { equip: list }), sel: { where: "eq", slot: slot } });
+    };
+    var unequip = function (slot) {
+      var c = self.st(), eq = Object.assign({}, c.eq), id = eq[slot]; if (!id || c.bag.equip.length >= 32) return;
+      delete eq[slot]; self.setState({ eq: eq, bag: Object.assign({}, c.bag, { equip: c.bag.equip.concat([id]) }), sel: { where: "bag", tab: "equip", id: id } });
+    };
+    var use = function (tab, id) {
+      var c = self.st(), list = c.bag[tab].map(function (e) { return e[0] === id ? [e[0], e[1] - 1] : e; }).filter(function (e) { return e[1] > 0; });
+      var o = {}; o[tab] = list; self.setState({ bag: Object.assign({}, c.bag, o), sel: list.some(function (e) { return e[0] === id; }) ? c.sel : null });
+    };
+    var eqSlot = function (pair) {
+      var id = S.eq[pair[0]], it = id ? ITEMS[id] : null;
+      return { label: pair[1], has: !!it, empty: !it, itemName: it ? it.name : "ว่าง", img: it && it.img ? it.img : "", svg: it && it.svg ? it.svg : "", color: it ? it.color || "" : "",
+        refText: it && it.ref ? "+" + it.ref : "", red: !!(it && it.red),
+        cls: S.sel && S.sel.where === "eq" && S.sel.slot === pair[0] ? "slot-on" : "",
+        pick: function () { self.setState({ sel: { where: "eq", slot: pair[0] } }); } };
+    };
+    var raw = S.bag[S.tab].map(function (e) { return typeof e === "string" ? [e, 1] : e; });
+    var cells = [];
+    for (var i = 0; i < 32; i++) {
+      var e = raw[i];
+      if (!e) { cells.push({ label: "ช่องว่าง", img: "", svg: "", refText: "", countText: "", rarColor: "", red: false, cls: "", pick: function () {} }); continue; }
+      (function (id, n) {
+        var it = ITEMS[id];
+        cells.push({ label: it.name + (n > 1 ? " x" + n : ""), img: it.img || "", svg: it.svg || "", color: it.color || "", refText: it.ref ? "+" + it.ref : "",
+          countText: S.tab !== "equip" && n > 1 ? String(n) : "", rarColor: it.rar ? RAR[it.rar] : "", red: !!it.red,
+          cls: S.sel && S.sel.where === "bag" && S.sel.id === id ? "slot-on" : "",
+          pick: function () { self.setState({ sel: { where: "bag", tab: S.tab, id: id } }); } });
+      })(e[0], e[1]);
+    }
+    var info = { name: "เลือกไอเทม", type: "", desc: "กดที่ช่องไอเทมเพื่อดูรายละเอียด · กดช่องอุปกรณ์ด้านบนเพื่อถอด", canEquip: false, canUnequip: false, canUse: false };
+    if (S.sel && S.sel.where === "eq") {
+      var eid = S.eq[S.sel.slot], eit = eid ? ITEMS[eid] : null, lab = LEFT.concat(RIGHT).find(function (p) { return p[0] === S.sel.slot; })[1];
+      info = eit ? { name: eit.name + (eit.ref ? " +" + eit.ref : ""), type: "สวมอยู่ · " + lab, desc: eit.desc, canUnequip: true, unequip: function () { unequip(S.sel.slot); } }
+        : { name: lab, type: "ช่องว่าง", desc: "ยังไม่ได้สวม " + lab + " · เลือกไอเทมจากแท็บ สวมใส่ แล้วกด สวมใส่" };
+    } else if (S.sel && S.sel.where === "bag" && S.sel.tab === S.tab) {
+      var bit = ITEMS[S.sel.id];
+      if (bit) info = { name: bit.name + (bit.ref ? " +" + bit.ref : ""), type: bit.type, desc: bit.desc,
+        canEquip: !!bit.slot, equip: function () { equip(S.sel.id); },
+        canUse: !!bit.use, use: function () { use(S.tab, S.sel.id); } };
+    }
+    var atk = 0, def = 0, cnt = 0;
+    Object.keys(S.eq).forEach(function (k) { var it = ITEMS[S.eq[k]]; if (!it) return; cnt++; atk += (it.atk || 0) + (it.atk ? 3 * (it.ref || 0) : 0); def += it.def || 0; });
+    var op = S.op / 100;
+    return {
+      op: op, opVal: S.op, setOp: function (ev) { self.setState({ op: Number(ev && ev.target ? ev.target.value : 92) }); },
+      hot: ["1", "2", "3", "4", "5", "6", "7", "8"],
+      weight: "312 / 600",
+      eqLeft: LEFT.map(eqSlot), eqRight: RIGHT.map(eqSlot),
+      hasWeapon: !!S.eq.weaponR, atk: atk || "—", def: def, eqCount: cnt,
+      free: 32 - raw.length,
+      tabs: TABS.map(function (t) { var n = S.bag[t.id].length; return { label: t.label + " " + n, cls: t.id === S.tab ? "ptab-on" : "", pick: function () { self.setState({ tab: t.id }); } }; }),
+      cells: cells, info: info
+    };
+  }
+}
+</script>
+</body>
+</html>

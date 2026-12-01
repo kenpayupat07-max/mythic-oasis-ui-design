@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>HUD D Barythia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Kanit:wght@400;500&amp;family=Noto+Serif+Thai:wght@400;600&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e9c98a}a:hover{color:#fff1d0}
+.hud{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Noto Serif Thai','Kanit',serif;color:#e9dcc0;background:#c9ccd1 url(/_blob/c967ab50b32ee725558c699a18ac033c) center/cover no-repeat}
+.hud button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.num{font-family:'Pixelify Sans',monospace}
+.serif{font-family:'Cinzel',serif}
+.plate{position:absolute;background-color:#1b1a17;background-image:radial-gradient(ellipse at 35% 40%,rgba(255,250,235,.07),transparent 65%),radial-gradient(circle,rgba(232,224,204,.8) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(232,224,204,.45) 0 .8px,transparent 1.2px),radial-gradient(circle,rgba(232,224,204,.3) 0 .7px,transparent 1px);background-size:100% 100%,97px 83px,61px 53px,37px 41px;background-position:0 0,11px 17px,40px 5px,3px 29px;border:1px solid rgba(232,224,204,.85);box-shadow:0 0 0 3px #1b1a17,0 0 0 4px rgba(232,224,204,.45),0 10px 24px rgba(0,0,0,.55)}
+.deco::before{content:'';position:absolute;inset:5px;pointer-events:none;background:url(/_blob/5a711a1c4bbc709cd8f553cd346b33bb) top left/44px auto no-repeat,url(/_blob/f401a6290bdd0d2e856a56b7e14c4a9e) top right/44px auto no-repeat,url(/_blob/85146bfdb03b128f1d28969a2de990ba) bottom left/44px auto no-repeat,url(/_blob/fcb6a25b860ca617c9bd6cce4e9db60c) bottom right/44px auto no-repeat}
+.deco-sm::before{background-size:30px auto,30px auto,30px auto,30px auto}
+.deco::after{content:'';position:absolute;left:50%;top:-13px;width:26px;height:26px;margin-left:-13px;pointer-events:none;background:url(/_blob/20f367c68da3e8f6e8e6f7cfcb888e84) center/26px no-repeat}
+.nostar::after{display:none}
+.plate.deco>*{position:relative}
+.plate>.medal{position:absolute;left:50%;top:-25px;width:46px;height:46px;margin-left:-23px;background:url(/_blob/8ac6fb8376e016e105fa202f40ea58b4) center/46px no-repeat;pointer-events:none}
+.spine{box-shadow:0 0 0 3px #1b1a17,0 0 0 4px rgba(232,224,204,.45),0 10px 24px rgba(0,0,0,.55),inset 6px 0 0 #1b1a17,inset 7px 0 0 rgba(232,224,204,.35),inset -6px 0 0 #1b1a17,inset -7px 0 0 rgba(232,224,204,.35)}
+.spine::before,.spine::after{content:'';position:absolute;left:50%;width:40px;height:40px;margin-left:-20px;background:url(/_blob/8ac6fb8376e016e105fa202f40ea58b4) center/40px no-repeat;pointer-events:none}
+.spine::before{top:6px}.spine::after{bottom:6px}
+.plate-head{font-family:'Cinzel',serif;font-size:14px;font-weight:700;letter-spacing:.08em;color:#e8e0cc;text-align:center}
+.rule{height:24px;flex-shrink:0;background:url(/_blob/d9048e845cfe0f3a939109a4d2374669) center/auto 24px no-repeat}
+.bar{position:relative;height:14px;background:#0e0f12;box-shadow:0 0 0 1px #0e0f12,0 0 0 2px rgba(232,224,204,.4);margin:0 7px}
+.bar::before,.bar::after{content:'';position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;background:#e8e0cc;transform:rotate(45deg);box-shadow:0 0 0 1px #1b1a17}
+.bar::before{left:-8px}.bar::after{right:-8px}
+.fill{height:100%;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.3)}
+.bar-txt{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:11px;line-height:1;text-shadow:1px 1px 0 #0e0f12;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(14,15,18,.55) calc(10% - 1px) 10%)}
+.slot{position:relative;width:58px;height:58px;padding:0;background:#141310;border:1px solid rgba(232,224,204,.55);box-shadow:0 0 0 1px #0e0f12,inset 0 0 0 3px #141310,inset 0 0 0 4px rgba(232,224,204,.18);display:grid;place-items:center}
+.slot:hover{border-color:#e8e0cc;box-shadow:0 0 0 1px #0e0f12,inset 0 0 0 3px #141310,inset 0 0 0 4px rgba(232,224,204,.5),0 0 12px rgba(232,224,204,.25)}
+.round{border-radius:50%}
+.key{position:absolute;left:4px;top:2px;font-size:11px;color:#e8e0cc}
+.count{position:absolute;right:4px;bottom:1px;font-size:12px;color:#e9dcc0}
+.cd{position:absolute;inset:0;background:conic-gradient(rgba(14,15,18,.78) 0 62%,transparent 62% 100%);display:grid;place-items:center;font-size:15px;color:#fff1d0}
+.icon-btn{width:44px;height:44px;padding:0;background:transparent;border:1px solid transparent;display:grid;place-items:center;color:#c9bfa8}
+.icon-btn:hover{color:#fff1d0;border-color:rgba(232,224,204,.5);background:rgba(232,224,204,.06)}
+.sep{width:5px;height:5px;margin:0 auto;background:#e8e0cc;transform:rotate(45deg);opacity:.6}
+.tile-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;padding:6px 0;background:transparent;border:1px solid transparent;color:#c9bfa8;font-size:12px}
+.tile-btn:hover{color:#fff1d0;border-color:rgba(232,224,204,.45)}
+.tab{padding:3px 12px;background:transparent;border:0;border-bottom:1px solid transparent;font-size:13px;color:#a99a80}
+.tab-on{color:#fff1d0;border-bottom-color:#e8e0cc}
+.mm{position:relative;height:128px;background:#0e0f12 url(/_blob/c967ab50b32ee725558c699a18ac033c) 55% 55%/900px auto no-repeat;box-shadow:0 0 0 1px #0e0f12,0 0 0 2px rgba(232,224,204,.5);filter:sepia(.25) saturate(.8)}
+.dot{position:absolute;width:8px;height:8px;background:#e9c98a;box-shadow:0 0 0 2px #0e0f12}
+.diamond{flex-shrink:0;width:22px;height:22px;display:grid;place-items:center;background:#e8e0cc;color:#1b1a17;font-size:12px;font-weight:600;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.hero{position:absolute;width:68px;height:68px;background:url(/_blob/b82a3b82ccf072a996429fa0f28908cf) 0 0/544px auto no-repeat;image-rendering:pixelated}
+.sword{width:38px;height:38px;image-rendering:pixelated}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---- pixel night theme (round 7) ---- */
+.hud{font-family:'Kanit',sans-serif;color:#efe9dc;background:#0c0b12 url(/_blob/b743073d76b426904e2696a36cfed99d) center/cover no-repeat;image-rendering:pixelated}
+.serif,.plate-head{font-family:'Pixelify Sans','Kanit',sans-serif;letter-spacing:.02em}
+.plate-head{color:#ffc65a}
+.plate{background-color:rgba(29,27,38,.96);background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);border:0;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 5px #5d5876,inset 0 0 0 7px #2c2a3a,inset 0 0 0 9px #0c0b12;clip-path:polygon(0 5px,3px 5px,3px 3px,5px 3px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 3px) calc(100% - 5px),calc(100% - 3px) calc(100% - 3px),calc(100% - 5px) calc(100% - 3px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 5px),0 calc(100% - 5px))}
+.deco::before{inset:13px;background:linear-gradient(#8a8d94,#8a8d94) top left/5px 5px no-repeat,linear-gradient(#8a8d94,#8a8d94) top right/5px 5px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom left/5px 5px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom right/5px 5px no-repeat}
+.deco::after,.plate>.medal,.spine::before,.spine::after{display:none}
+.spine{padding-top:14px!important;padding-bottom:14px!important}
+.rule{height:6px;background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.bar{background:#0c0b12;box-shadow:0 0 0 2px #0c0b12,0 0 0 3px #5d5876;margin:0 2px}
+.bar::before,.bar::after{display:none}
+.slot{background:#0c0b12;border:0;box-shadow:inset 0 0 0 2px #5d5876,inset 0 0 0 4px #1d1b26}
+.slot:hover{box-shadow:inset 0 0 0 2px #e8892b,inset 0 0 0 4px #1d1b26}
+.round{border-radius:0}
+.key{color:#ffc65a}
+.icon-btn{border:0;background:#24222f;color:#c9ccd1;box-shadow:inset 0 0 0 2px #0c0b12}
+.icon-btn:hover{color:#ffc65a;box-shadow:inset 0 0 0 2px #e8892b}
+.tile-btn{border:0;color:#c9ccd1}
+.tile-btn:hover{color:#ffc65a;box-shadow:inset 0 0 0 2px #5d5876}
+.tab{color:#c9ccd1;border-bottom:3px solid transparent}
+.tab-on{color:#ffc65a;border-bottom-color:#e8892b}
+.diamond{background:#e8892b;color:#1b1c20}
+.mm{background:#0c0b12 url(/_blob/b743073d76b426904e2696a36cfed99d) 45% 45%/700px auto no-repeat;box-shadow:inset 0 0 0 2px #0c0b12,0 0 0 2px #5d5876;filter:none;image-rendering:pixelated}
+.dot{background:#ffc65a}
+.doll-l{position:absolute;width:68px;height:68px;background-repeat:no-repeat;background-size:544px auto;image-rendering:pixelated;animation:idle8 .9s steps(8) infinite}
+@keyframes idle8{from{background-position-x:0}to{background-position-x:-544px}}
+@media (prefers-reduced-motion: reduce){.doll-l{animation:none}}
+</style>
+</helmet>
+<div class="hud">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(20,18,15,.55) 100%)"></div>
+
+  <!-- player on the plaza -->
+  <div style="position: absolute; left: 790px; top: 444px; width: 120px; display: flex; justify-content: center">
+    <span class="serif" style="padding: 1px 10px; background: rgba(27,26,23,.85); border: 1px solid rgba(232,224,204,.5); font-size: 12px; color: #fff1d0">Kaelen</span>
+  </div>
+  <div role="img" aria-label="ตัวละครผู้เล่น Kaelen" style="position: absolute; left: 816px; top: 466px; width: 68px; height: 68px">
+    <div class="doll-l" style="background-image: url(/_blob/b82a3b82ccf072a996429fa0f28908cf)"></div>
+    <div class="doll-l" style="background-image: url(/_blob/d4e9c4f132db222124824e8799b7f114)"></div>
+    <div class="doll-l" style="background-image: url(/_blob/ce19cc832b80f86392cc4cc945b243ad)"></div>
+    <div class="doll-l" style="background-image: url(/_blob/2364f62569d725443129c895e2ce226f)"></div>
+  </div>
+
+  <!-- status -->
+  <div class="plate deco" style="left: 20px; top: 22px; width: 492px; height: 140px; padding: 14px 18px 14px 14px; box-sizing: border-box; display: flex; gap: 14px; align-items: center">
+    <div style="width: 112px; height: 112px; flex-shrink: 0">
+      <div style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; background: url(/_blob/4568b0ad4719defd649aa73de0014869) center/112px no-repeat"></div>
+      <div style="position: absolute; left: 13px; top: 13px; width: 86px; height: 86px; border-radius: 50%; overflow: hidden; background: #141310">
+        <div class="hero" style="left: -11px; top: -10px; width: 108px; height: 108px; background-size: 864px auto" aria-hidden="true"></div>
+      </div>
+      <div class="num" style="position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); padding: 1px 10px; background: #e8e0cc; color: #1b1a17; font-size: 13px; font-weight: 600; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%)">Lv 24</div>
+    </div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 8px; padding-left: 7px">
+        <span class="serif" style="font-size: 19px; font-weight: 700; color: #fff1d0; letter-spacing: .04em">Kaelen</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1.5a4.6 4.6 0 1 0 0 9a3.6 3.6 0 1 1 0-9z" fill="#e8e0cc"></path></svg>
+        <span style="font-size: 12px; color: #a99a80">Swordsman · Job 12</span>
+      </div>
+      <div class="bar"><div class="fill" style="width: 78%; background: #b3341c"></div><div class="bar-txt num"><span>HP</span><span>1,240 / 1,580</span></div></div>
+      <div class="bar"><div class="fill" style="width: 62%; background: #3f72b8"></div><div class="bar-txt num"><span>SP</span><span>210 / 340</span></div></div>
+      <div style="display: flex; gap: 4px">
+        <div class="bar" style="flex: 1; height: 9px"><div class="fill" style="width: 62.4%; background: #e9c98a"></div><div class="bar-txt num" style="font-size: 9px"><span>EXP</span><span>62.4%</span></div></div>
+        <div class="bar" style="flex: 1; height: 9px"><div class="fill" style="width: 38.1%; background: #8fae5a"></div><div class="bar-txt num" style="font-size: 9px"><span>JOB</span><span>38.1%</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- show delay -->
+  <div class="plate" style="left: 140px; top: 172px; width: 372px; height: 28px; padding: 0 12px; box-sizing: border-box; display: flex; align-items: center; gap: 10px">
+    <svg width="10" height="10" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8Z" fill="#e8e0cc"></path></svg>
+    <span style="font-size: 12px; color: #fff1d0">Bash</span>
+    <div class="bar" style="flex-grow: 1; height: 6px"><div class="fill" style="width: 45%; background: #e8e0cc"></div></div>
+    <span class="num" style="font-size: 11px">0.6s</span>
+  </div>
+
+  <!-- left menu: book spine -->
+  <nav class="plate spine" aria-label="เมนูหลัก" style="left: 20px; top: 214px; width: 64px; padding: 52px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; align-items: center">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="7">
+      <button class="icon-btn" aria-label="{{m.label}}" title="{{m.label}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>
+      </button>
+    </sc-for>
+  </nav>
+
+  <!-- zone plate + minimap + compass -->
+  <div class="plate deco" style="right: 20px; top: 22px; width: 320px; padding: 20px 18px 50px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; align-items: stretch">
+    <div style="text-align: center; display: flex; flex-direction: column; gap: 2px">
+      <span class="plate-head" style="font-size: 16px">Valenhold: The Capital</span>
+      <span class="serif" style="font-size: 12px; color: #a99a80">Lv.1 – 25 · 128, 64</span>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 12px; color: #c9bfa8">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="#e8e0cc" stroke-opacity=".5"></circle><path d="M8 2.2a4.8 4.8 0 1 0 0 9.6a3.7 3.7 0 1 1 0-9.6z" fill="#e8e0cc"></path></svg>
+      <span>ราตรี · 21:40</span>
+      <span style="opacity: .5">|</span>
+      <span>หมอกจาง</span>
+    </div>
+    <div class="rule"></div>
+    <div class="mm" role="img" aria-label="แผนที่ย่อ Valenhold">
+      <div class="dot" style="left: 146px; top: 58px"></div>
+      <div class="dot" style="left: 196px; top: 74px; width: 6px; height: 6px"></div>
+      <span class="diamond" style="position: absolute; left: 210px; top: 54px">!</span>
+      <span class="diamond" style="position: absolute; left: 88px; top: 80px">?</span>
+    </div>
+  </div>
+  <svg style="position: absolute; right: 132px; top: 290px" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="เข็มทิศ">
+    <circle cx="48" cy="48" r="45" fill="#1b1a17" stroke="#e8e0cc" stroke-width="1.5"></circle>
+    <circle cx="48" cy="48" r="40" fill="none" stroke="#e8e0cc" stroke-width=".7" stroke-opacity=".6"></circle>
+    <circle cx="48" cy="48" r="36" fill="#d9cfb8" stroke="#1b1a17" stroke-width="2"></circle>
+    <circle cx="48" cy="48" r="28" fill="none" stroke="#8a7a62" stroke-width="1"></circle>
+    <path d="M14 48 L48 43 L82 48 L48 53Z" fill="#8a7a62"></path>
+    <path d="M48 14 L53 48 L43 48Z" fill="#b3341c"></path>
+    <path d="M48 82 L43 48 L53 48Z" fill="#2c4a6e"></path>
+    <circle cx="48" cy="48" r="4" fill="#1b1a17" stroke="#e8e0cc"></circle>
+  </svg>
+
+  <!-- quest -->
+  <section class="plate deco" aria-label="เควส" style="right: 20px; top: 404px; width: 320px; padding: 20px 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+    <span class="plate-head">Quests · เควส</span>
+    <div class="rule"></div>
+    <sc-for list="{{quests}}" as="q" hint-placeholder-count="3">
+      <div style="display: flex; gap: 10px; align-items: flex-start">
+        <span class="diamond">{{q.mark}}</span>
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>{{q.name}}</span><span class="num" style="color: #e9c98a">{{q.progress}}</span></div>
+          <span style="font-size: 12px; color: #a99a80">{{q.where}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- chat -->
+  <section class="plate deco nostar" aria-label="แชต" style="left: 20px; bottom: 20px; width: 456px; height: 220px; padding: 10px 14px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; gap: 2px; justify-content: center">
+      <button class="tab tab-on">ทั้งหมด</button>
+      <button class="tab">แมพ</button>
+      <button class="tab">ปาร์ตี้</button>
+      <button class="tab">กิลด์</button>
+      <button class="tab">ส่วนตัว</button>
+    </div>
+    <div class="rule"></div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; font-size: 14px; line-height: 1.35">
+      <sc-for list="{{chat}}" as="c" hint-placeholder-count="5">
+        <div><span style="color: {{c.color}}">[{{c.ch}}]</span> <span style="color: #fff1d0">{{c.who}}</span> <span>{{c.text}}</span></div>
+      </sc-for>
+    </div>
+    <label class="sr-only" for="chat-d">พิมพ์ข้อความ</label>
+    <input id="chat-d" placeholder="กด Enter เพื่อพิมพ์…" style="height: 30px; box-sizing: border-box; padding: 0 10px; background: #141310; border: 1px solid rgba(232,224,204,.45); color: #e9dcc0; font: inherit; font-size: 14px">
+  </section>
+
+  <!-- potions -->
+  <div class="plate deco deco-sm" style="left: 716px; bottom: 122px; padding: 9px 16px; display: flex; gap: 8px">
+    <sc-for list="{{potions}}" as="p" hint-placeholder-count="4">
+      <button class="slot round" aria-label="{{p.label}}" style="width: 48px; height: 48px">
+        <span class="key num" style="left: 50%; top: -9px; transform: translateX(-50%); padding: 0 4px; background: #1b1a17">{{p.key}}</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="#0e0f12" stroke-width="1.5" aria-hidden="true"><path d="M10 3h4v4l3 4v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8l3-4z" fill="{{p.color}}"></path></svg>
+        <span class="count num" style="right: -2px; bottom: -4px; padding: 0 3px; background: #1b1a17">{{p.count}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- skill bar -->
+  <div class="plate deco deco-sm nostar" aria-label="สกิล" style="left: 494px; bottom: 20px; width: 676px; height: 88px; padding: 14px 14px 12px; box-sizing: border-box; display: flex; gap: 6px; align-items: center">
+    <span class="medal" aria-hidden="true"></span>
+    <button class="slot" aria-label="โจมตีปกติ"><span class="key num">1</span><img class="sword" src="/_blob/c69e1f8580e69aba21acb7409182e4b4" alt=""></button>
+    <sc-for list="{{skills}}" as="s" hint-placeholder-count="9">
+      <button class="slot" aria-label="{{s.label}}">
+        <span class="key num">{{s.key}}</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{s.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+        <sc-if value="{{s.cooling}}" hint-placeholder-val="{{ false }}"><span class="cd num">{{s.cd}}</span></sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- other menus -->
+  <nav class="plate deco deco-sm" aria-label="เมนูอื่นๆ" style="right: 20px; bottom: 20px; height: 88px; padding: 8px 14px; box-sizing: border-box; display: flex; gap: 2px; align-items: center">
+    <sc-for list="{{others}}" as="o" hint-placeholder-count="6">
+      <button class="tile-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>
+        <span>{{o.label}}</span>
+      </button>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var I = {
+  char: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21v-1a8 8 0 0 1 16 0v1",
+  bag: "M5 8h14l-1 13H6z M9 8a3 3 0 0 1 6 0",
+  book: "M4 5h6a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2z M20 5h-6a2 2 0 0 0-2 2v12h6a2 2 0 0 0 2-2z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  party: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21v-1a6 6 0 0 1 12 0v1 M16 3.5a4 4 0 0 1 0 7.5 M22 21v-1a6 6 0 0 0-4-5.6",
+  scroll: "M7 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2 M7 3a2 2 0 0 0-2 2v11 M10 8h5 M10 12h5",
+  gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M4.9 19.1 7 17 M17 7l2.1-2.1",
+  store: "M4 9l1.5-5h13L20 9 M4 9v11h16V9 M4 9h16 M9 20v-6h6v6",
+  mail: "M3 6h18v12H3z M3 7l9 6 9-6",
+  event: "M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",
+  trophy: "M8 4h8v5a4 4 0 0 1-8 0z M8 6H4v1a4 4 0 0 0 4 4 M16 6h4v1a4 4 0 0 1-4 4 M12 13v4 M8 21h8",
+  anchor: "M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M12 8v13 M5 13a7 7 0 0 0 14 0 M8 11h8",
+  map: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",
+  bash: "M14 4l6 6-9 9H5v-6z M4 20l3-3",
+  slash: "M4 20L20 4 M14 4h6v6",
+  whirl: "M12 4a8 8 0 0 1 8 8 M20 12a8 8 0 0 1-8 8 M12 20a8 8 0 0 1-8-8 M4 12a8 8 0 0 1 8-8 M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+  guard: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4",
+  cry: "M3 10v4h4l6 5V5L7 10z M17 8a5 5 0 0 1 0 8 M20 5a9 9 0 0 1 0 14",
+  empty: ""
+};
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      menu: [
+        { label: "ตัวละคร", icon: I.char }, { label: "กระเป๋า", icon: I.bag }, { label: "สกิล", icon: I.book },
+        { label: "อุปกรณ์", icon: I.shield }, { label: "ปาร์ตี้", icon: I.party }, { label: "ใบวาร์ป", icon: I.anchor },
+        { label: "ตั้งค่า", icon: I.gear }
+      ],
+      quests: [
+        { mark: "!", name: "รายงานตัวกับ Pioneer Captain Silas", progress: "", where: "Pioneer's Gateway" },
+        { mark: "?", name: "ซื้อเสบียงจาก Merchant Alric", progress: "0/1", where: "Pioneer's Settlement Plaza" },
+        { mark: "!", name: "ข้ามสะพานโซ่ไป Chain-Way Station", progress: "", where: "คุยกับ Rope Guide Bran" }
+      ],
+      chat: [
+        { ch: "ระบบ", color: "#e9c98a", who: "", text: "เข้าสู่ Valenhold: The Capital" },
+        { ch: "แมพ", color: "#9cc0dc", who: "Vael:", text: "ใครไป Sinking Sand-Sea บ้าง" },
+        { ch: "ปาร์ตี้", color: "#a6c46e", who: "Rorin:", text: "รอแป๊บ ซื้อยาก่อน" },
+        { ch: "กิลด์", color: "#e8892b", who: "Mira:", text: "คืนนี้รวมที่ Anchor Point Zero" },
+        { ch: "ระบบ", color: "#e9c98a", who: "", text: "ได้รับ Red Potion x3" }
+      ],
+      potions: [
+        { key: "Q", label: "ยาแดง", color: "#b3341c", count: "42" },
+        { key: "W", label: "ยาส้ม", color: "#e8892b", count: "18" },
+        { key: "E", label: "ยาฟ้า", color: "#3f72b8", count: "9" },
+        { key: "R", label: "ใบวาร์ป", color: "#d9c7a0", count: "3" }
+      ],
+      skills: [
+        { key: "2", label: "Bash", icon: I.bash, color: "#e9c98a", cooling: true, cd: "0.6" },
+        { key: "3", label: "Slash", icon: I.slash, color: "#e9c98a", cooling: false },
+        { key: "4", label: "Whirlwind", icon: I.whirl, color: "#e9c98a", cooling: true, cd: "8" },
+        { key: "5", label: "Guard", icon: I.guard, color: "#9cc0dc", cooling: false },
+        { key: "6", label: "War Cry", icon: I.cry, color: "#e8892b", cooling: false },
+        { key: "7", label: "ช่องว่าง", icon: I.empty, color: "#3d3540", cooling: false },
+        { key: "8", label: "ช่องว่าง", icon: I.empty, color: "#3d3540", cooling: false },
+        { key: "9", label: "ช่องว่าง", icon: I.empty, color: "#3d3540", cooling: false },
+        { key: "0", label: "ช่องว่าง", icon: I.empty, color: "#3d3540", cooling: false }
+      ],
+      others: [
+        { label: "แผนที่โลก", icon: I.map }, { label: "ร้านค้า", icon: I.store }, { label: "จดหมาย", icon: I.mail },
+        { label: "กิจกรรม", icon: I.event }, { label: "อันดับ", icon: I.trophy }, { label: "เควส", icon: I.scroll }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

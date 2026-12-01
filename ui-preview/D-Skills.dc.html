@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Skills screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&amp;family=Pixelify+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffc65a}a:hover{color:#ffe6a8}
+.screen{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Kanit',sans-serif;color:#efe9dc;background:#0c0b12}
+.screen button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.screen button:disabled{cursor:not-allowed;opacity:.4}
+.backdrop{position:absolute;inset:0;background:url(/_blob/b743073d76b426904e2696a36cfed99d) center/cover no-repeat;image-rendering:pixelated}
+.backdrop::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(14,12,24,.2) 30%,rgba(14,12,24,.8) 100%)}
+.px{font-family:'Pixelify Sans','Kanit',sans-serif}
+.win{position:absolute;background-color:#1d1b26;background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 3px #0c0b12,inset 0 0 0 6px #5d5876,inset 0 0 0 9px #2c2a3a,inset 0 0 0 12px #0c0b12,inset 0 14px 30px -10px rgba(255,170,80,.2);clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.win::before{content:'';position:absolute;inset:16px;pointer-events:none;background:linear-gradient(#8a8d94,#8a8d94) top left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) top right/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom right/6px 6px no-repeat}
+.rule{height:6px;flex-shrink:0;background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.well{background:#16151e;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #2f2c3e}
+.close,.step{border:0;background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #24222f}
+.close{width:40px;height:40px;padding:0;display:grid;place-items:center}
+.step{width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:16px}
+.ptab{padding:7px 12px;border:0;background:#24222f;color:#c9ccd1;font-size:14px;box-shadow:inset 0 0 0 2px #0c0b12}
+.ptab:hover{color:#ffc65a}
+.ptab-on{background:#36334a;color:#ffc65a;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -3px 0 2px #e8892b}
+.card{display:flex;flex-direction:column;gap:8px;padding:12px;background:#16151e;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #2f2c3e}
+.card-on{background:#221c1a;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #e8892b}
+.ico{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;background:#0c0b12;box-shadow:inset 0 0 0 2px #5d5876}
+.chip{padding:0 6px;font-size:11px;font-weight:600;letter-spacing:.04em}
+.pip{width:7px;height:7px;background:#2c2a3a;box-shadow:inset 0 0 0 1px #0c0b12}
+.pip-on{background:#ffc65a}
+.stage{position:relative;height:270px;overflow:hidden;background:#100f16}
+.floor{position:absolute;left:50%;top:62%;width:260px;height:130px;margin:-65px 0 0 -130px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:repeating-linear-gradient(45deg,#24222f 0 13px,#2c2a3a 13px 26px)}
+.doll{position:absolute;left:50%;top:52%;width:136px;height:136px;margin:-68px 0 0 -68px}
+.layer{position:absolute;inset:0;background-repeat:no-repeat;background-size:1088px auto;image-rendering:pixelated;animation:idle .9s steps(8) infinite}
+@keyframes idle{from{background-position-x:0}to{background-position-x:-1088px}}
+.vfx{position:absolute;left:50%;top:50%;width:224px;height:224px;margin:-118px 0 0 -112px;background-repeat:no-repeat;background-size:2688px 1792px;image-rendering:pixelated;animation:vfx .5s steps(12) infinite}
+@keyframes vfx{from{background-position-x:0}to{background-position-x:-2688px}}
+.paused .layer,.paused .vfx{animation-play-state:paused}
+.dir{min-width:38px;height:28px;padding:0 4px;border:0;background:#24222f;color:#c9ccd1;font-size:12px;font-family:'Pixelify Sans',monospace;box-shadow:inset 0 0 0 2px #0c0b12}
+.dir-on{background:#e8892b;color:#1b1c20}
+.stat{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:2px solid #24222f}
+.btn{padding:10px 16px;border:0;font-size:15px}
+.btn-main{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #c4561c,inset 0 3px 0 2px #ffc65a}
+.btn-ghost{background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #24222f,inset 0 3px 0 2px #5d5876}
+.hot{width:48px;height:48px;display:grid;place-items:center;background:#0c0b12;box-shadow:inset 0 0 0 2px #5d5876;position:relative}
+.hot-k{position:absolute;left:3px;top:1px;font-size:11px;color:#c9ccd1;font-family:'Pixelify Sans',monospace}
+/* scene layer */
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.chain{position:absolute;top:0;width:14px;background:repeating-linear-gradient(180deg,#0e0f12 0 2px,#6b6e76 2px 9px,#0e0f12 9px 11px,#3d3e44 11px 16px);box-shadow:0 0 0 2px #0e0f12}
+.lantern{position:absolute;width:28px;height:40px;animation:flick 2.2s steps(3) infinite}
+.lantern::before{content:'';position:absolute;left:50%;top:55%;width:240px;height:240px;margin:-120px 0 0 -120px;background:radial-gradient(circle,rgba(255,170,60,.38),rgba(255,140,40,.08) 45%,transparent 70%)}
+.lantern svg{position:relative}
+@keyframes flick{50%{opacity:.82}}
+.ember{position:absolute;bottom:-10px;width:4px;height:4px;background:#ffc65a;box-shadow:0 0 6px 2px rgba(255,150,50,.6);opacity:0;animation:rise 10s linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:.8}100%{transform:translate(50px,-920px);opacity:0}}
+.fog{position:absolute;left:-10%;right:-10%;bottom:-70px;height:300px;background:radial-gradient(ellipse at 30% 60%,rgba(150,140,200,.16),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(150,140,200,.12),transparent 55%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(6%)}}
+@media (prefers-reduced-motion: reduce){.ember,.fog,.lantern,.layer,.vfx{animation:none}}
+</style>
+</helmet>
+<div class="screen">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="fx-layer" aria-hidden="true">
+    <div class="fog"></div>
+    <span class="ember" style="left: 2%; animation-duration: 9s"></span>
+    <span class="ember" style="left: 4.5%; animation-duration: 12s; animation-delay: -4s"></span>
+    <span class="ember" style="left: 20%; animation-duration: 11s; animation-delay: -2s"></span>
+    <span class="ember" style="left: 55%; animation-duration: 9s; animation-delay: -5s"></span>
+    <span class="ember" style="left: 93%; animation-duration: 10s; animation-delay: -6s"></span>
+    <span class="ember" style="left: 97.5%; animation-duration: 9s; animation-delay: -8s"></span>
+    <div class="chain" style="left: 236px; height: 74px"></div>
+    <div class="chain" style="left: 1350px; height: 74px"></div>
+    <div class="chain" style="left: 45px; height: 50px; width: 10px"></div>
+    <div class="lantern" style="left: 36px; top: 48px"><svg width="28" height="40" viewBox="0 0 7 10" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="1" fill="#55575e"></rect><rect x="1" y="1" width="5" height="1" fill="#2b2c31"></rect><rect x="1" y="2" width="5" height="6" fill="#0e0f12"></rect><rect x="2" y="3" width="3" height="4" fill="#ffc65a"></rect><rect x="3" y="4" width="1" height="2" fill="#fff1d0"></rect><rect x="1" y="8" width="5" height="1" fill="#2b2c31"></rect><rect x="2" y="9" width="3" height="1" fill="#55575e"></rect></svg></div>
+    <div class="chain" style="left: 1545px; height: 50px; width: 10px"></div>
+    <div class="lantern" style="left: 1536px; top: 48px"><svg width="28" height="40" viewBox="0 0 7 10" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="1" fill="#55575e"></rect><rect x="1" y="1" width="5" height="1" fill="#2b2c31"></rect><rect x="1" y="2" width="5" height="6" fill="#0e0f12"></rect><rect x="2" y="3" width="3" height="4" fill="#ffc65a"></rect><rect x="3" y="4" width="1" height="2" fill="#fff1d0"></rect><rect x="1" y="8" width="5" height="1" fill="#2b2c31"></rect><rect x="2" y="9" width="3" height="1" fill="#55575e"></rect></svg></div>
+  </div>
+
+  <div class="win" style="left: 100px; top: 70px; width: 1400px; height: 790px; padding: 28px 34px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 2px; width: 250px">
+        <span class="px" style="font-size: 30px; font-weight: 700; color: #ffc65a; text-shadow: 3px 3px 0 #0e0f12; letter-spacing: 1px">SKILLS</span>
+        <span style="font-size: 15px; color: #c9ccd1">{{clsTh}} ({{clsId}}) · Kaelen</span>
+      </div>
+      <nav aria-label="อาชีพ" style="flex-grow: 1; display: flex; justify-content: center; gap: 4px; flex-wrap: wrap">
+        <sc-for list="{{classes}}" as="c" hint-placeholder-count="6">
+          <button class="ptab {{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button>
+        </sc-for>
+      </nav>
+      <div class="well" style="padding: 6px 12px; display: flex; align-items: center; gap: 12px">
+        <span style="font-size: 14px; color: #c9ccd1">แต้มสกิล</span>
+        <span class="px" style="font-size: 24px; color: #ffc65a">{{points}}</span>
+      </div>
+      <button class="close" aria-label="ปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    </div>
+    <div class="rule"></div>
+
+    <div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 22px">
+      <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0">
+        <div role="group" aria-label="ขั้นอาชีพ" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+          <sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+            <button class="ptab {{j.cls}}" onClick="{{j.pick}}" disabled="{{j.locked}}" style="padding: 9px 12px; font-size: 15px">{{j.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{showBranches}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center">
+            <span style="font-size: 14px; color: #c9ccd1; margin-right: 4px">เลือกสาย:</span>
+            <sc-for list="{{branchTabs}}" as="b" hint-placeholder-count="5">
+              <button class="ptab {{b.cls}}" onClick="{{b.pick}}">{{b.label}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <span style="font-size: 14px; color: #c9ccd1">{{jobNote}}</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 10px">
+          <sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+            <div class="card {{s.cls}}">
+              <button onClick="{{s.pick}}" aria-label="ดูสกิล {{s.name}}" style="display: flex; gap: 10px; align-items: center; padding: 0; background: transparent; border: 0; text-align: left">
+                <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{s.tint}}" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="{{s.icon}}"></path></svg></span>
+                <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                  <span class="px" style="font-size: 16px; font-weight: 600; color: #efe9dc">{{s.name}}</span>
+                  <span class="chip" style="align-self: flex-start; background: {{s.chipBg}}; color: {{s.chipFg}}">{{s.kindLabel}}</span>
+                </span>
+              </button>
+              <div style="display: flex; align-items: center; gap: 8px">
+                <div style="display: flex; gap: 3px; flex-wrap: wrap; flex-grow: 1">
+                  <sc-for list="{{s.pips}}" as="p" hint-placeholder-count="5"><span class="pip {{p.cls}}"></span></sc-for>
+                </div>
+                <span class="px" style="font-size: 13px; color: #c9ccd1">{{s.lv}}/{{s.max}}</span>
+                <button class="step" aria-label="ลดเลเวล {{s.name}}" onClick="{{s.dec}}" disabled="{{s.noDec}}">−</button>
+                <button class="step" aria-label="เพิ่มเลเวล {{s.name}}" onClick="{{s.inc}}" disabled="{{s.noInc}}">+</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px; color: #c9ccd1">แถบลัด (ปุ่ม 1–8) · Passive ใส่ไม่ได้</span>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{hotbar}}" as="h" hint-placeholder-count="8">
+              <div class="hot"><span class="hot-k">{{h.k}}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="{{h.icon}}"></path></svg></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div class="well" style="display: flex; flex-direction: column; min-height: 0">
+        <div class="stage {{playCls}}">
+          <div class="floor" aria-hidden="true"></div>
+          <div class="doll" role="img" aria-label="Kaelen ถือดาบ">
+            <div class="layer" style="background-image: url(/_blob/b82a3b82ccf072a996429fa0f28908cf)"></div>
+            <div class="layer" style="background-image: url(/_blob/d4e9c4f132db222124824e8799b7f114)"></div>
+            <div class="layer" style="background-image: url(/_blob/ce19cc832b80f86392cc4cc945b243ad)"></div>
+            <div class="layer" style="background-image: url(/_blob/2364f62569d725443129c895e2ce226f)"></div>
+          </div>
+          <sc-if value="{{sel.hasVfx}}" hint-placeholder-val="{{ true }}">
+            <div class="vfx" style="background-image: url({{sel.vfxUrl}}); animation-duration: {{sel.dur}}; background-position-y: {{dirY}}" aria-hidden="true"></div>
+          </sc-if>
+          <span style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 13px; color: #c9ccd1; padding: 0 16px">{{sel.vfxNote}}</span>
+          <button class="step" style="position: absolute; left: 12px; top: 12px; width: 34px; height: 34px" aria-label="{{playLabel}}" onClick="{{togglePlay}}">{{playIcon}}</button>
+          <sc-if value="{{sel.hasVfx}}" hint-placeholder-val="{{ true }}">
+            <div style="position: absolute; right: 10px; top: 10px; display: grid; grid-template-columns: repeat(4, 38px); gap: 3px">
+              <sc-for list="{{dirs}}" as="d" hint-placeholder-count="8">
+                <button class="dir {{d.cls}}" onClick="{{d.pick}}" aria-label="ทิศ {{d.name}}">{{d.name}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; min-height: 0">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span class="px" style="font-size: 22px; font-weight: 700; color: #ffc65a">{{sel.name}}</span>
+            <span class="chip" style="background: {{sel.chipBg}}; color: {{sel.chipFg}}">{{sel.kindLabel}}</span>
+            <span class="px" style="margin-left: auto; font-size: 15px">Lv {{sel.lv}} / {{sel.max}}</span>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; flex-grow: 1; overflow-y: auto">{{sel.detail}}</p>
+          <div>
+            <div class="stat"><span style="color: #c9ccd1">MP (ตอนนี้ → เลเวลถัดไป)</span><span class="px">{{sel.mpNow}} → {{sel.mpNext}}</span></div>
+            <div class="stat"><span style="color: #c9ccd1">สาย</span><span>{{sel.line}}</span></div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button class="btn btn-main" style="flex: 1" onClick="{{sel.inc}}" disabled="{{sel.noInc}}">เพิ่มเลเวล (+1)</button>
+            <button class="btn btn-ghost" onClick="{{reset}}">รีเซ็ต</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var IC = {
+  slash: "M4 20L20 4 M14 4h6v6", burst: "M12 4a8 8 0 0 1 8 8 M20 12a8 8 0 0 1-8 8 M12 20a8 8 0 0 1-8-8 M4 12a8 8 0 0 1 8-8 M10 12h4",
+  guard: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", step: "M4 12h12 M12 7l5 5-5 5 M4 7v10", aim: "M12 3v4 M12 17v4 M3 12h4 M17 12h4 M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+  shot: "M4 12h13 M14 8l4 4-4 4"
+};
+var KIND = { active: { label: "ACTIVE", bg: "#e6c21e", fg: "#1b1c20" }, passive: { label: "PASSIVE", bg: "#b3bd50", fg: "#1b1c20" }, buff: { label: "BUFF", bg: "#2f3f9a", fg: "#f4f1e8" } };
+var VFX = { slash: "/_blob/5e28c38f8b13f7b750f58b3183797034", bash: "/_blob/cc51937140f7fa5646e260d3b13a6f75", whirl: "/_blob/c9fd736ae272e1125028d2e87a0cffdf", twinblood: "/_blob/c0d6c1b260b013e49ead133975a9febd" };
+var S = function (name, effect, mp, detail, kind, max, lv, extra) { return Object.assign({ id: name, name: name, effect: effect, mp: mp, detail: detail, kind: kind, max: max, lv: lv }, extra || {}); };
+var JOBS = {
+  base: { label: "Swordsman", line: "Swordsman (ขั้น 1)", skills: [
+    S("Slash", "slash", 3, "กวาดด้านหน้า 3 ช่อง · ATK 100% + 5%/Lv · 1 วิ ÷ ASPD", "active", 5, 5, { vfx: "slash", fps: 30 }),
+    S("Bash", "slash", 5, "พุ่ง 3 + 0.5 ช่อง/Lv · ATK 100% + 5%/Lv · สตัน 25% + 5%/Lv · 3 วิ", "active", 5, 3, { vfx: "bash", fps: 24 }),
+    S("Whirlwind", "burst", 7, "รัศมี 3 ช่อง · ATK 120% + 5%/Lv · 10 − 0.5 วิ/Lv", "active", 5, 2, { vfx: "whirl", fps: 24 }),
+    S("Dash", "step", null, "พุ่งไปด้านหน้าและหลบการโจมตีระหว่างพุ่ง (จากหน้าเลือกอาชีพ · ตัวเลขยังไม่มีใน classActions)", "active", 5, 1),
+    S("Sword Mastery", "aim", 0, "พาสซีฟประจำอาชีพนักดาบ [รายละเอียดยังไม่มีในโค้ด]", "passive", 5, 0),
+    S("Endurance", "guard", 0, "พาสซีฟประจำอาชีพนักดาบ [รายละเอียดยังไม่มีในโค้ด]", "passive", 5, 0)
+  ] },
+  knight: { label: "Knight", line: "Knight · แทงก์ + ดาเมจ + ควบคุม", skills: [
+    S("Ground Slash", "slash", 5, "ฟันพื้นเป็นเส้นตรงยาว 6 ช่อง กว้าง 1 ช่อง · ATK 100% + 10%/Lv · ระยะ +1 ช่องทุก 3 Lv (สูงสุด 9 ช่อง) · CD 2 วิ", "active", 10, 1),
+    S("Shield Bash", "slash", 6, "กระแทกโล่ด้านหน้าในระยะ 3 ช่อง · โอกาสสตัน 60% + 4%/Lv · DEF 100% + 10%/Lv · CD 2 วิ", "active", 10, 0),
+    S("Parry", "guard", 4, "ยกโล่ 1 วิ หากโดนโจมตีระหว่างนั้นจะปัดและสวนกลับทันที ATK 150% + 10%/Lv ไม่สน DEF · CD 6 − 0.2 วิ/Lv", "active", 10, 0),
+    S("Guardian Stance", "guard", 0, "เพิ่มโอกาส Block 3%/Lv (Block = ไม่โดนดาเมจ)", "passive", 10, 0),
+    S("Heavy Bash", "slash", 0, "Bash ระยะ +0.5 ช่อง/Lv · โอกาสสตัน +8%/Lv · คูลดาวน์ Bash เหลือ 2 วิ · Bash โจมตีรัศมี 4 ช่องแทนเป้าหมายเดียว", "passive", 5, 0),
+    S("Brave Spirit", "aim", 10, "บัฟ 15 วิ + 5 วิ/Lv · STR +2/Lv · DEF +2/Lv (เต็ม +20 STR, +20 DEF) · ร่าย 1 วิ · CD 30 วิ", "buff", 10, 0)
+  ] },
+  paladin: { label: "Paladin", line: "Paladin · แทงก์ ดึงมอน โล่ หนาม", skills: [
+    S("Ground Smash", "burst", 8, "ทุบพื้นเป็นคลื่นดินกระจายรอบตัว รัศมี 6 ช่อง +1 ช่องทุก 3 Lv (สูงสุด 9 ช่อง) · ATK 70% + DEF 70% + 8%/Lv · CD 2.5 วิ", "active", 10, 0),
+    S("Warcry", "burst", 6, "คำรามทุบโล่ ออร่าสีแดงแผ่ออกไป สร้าง Aggro ให้มอนสเตอร์ในรัศมี 12 ช่อง 20 แต้ม +10/Lv · ร่าย 1 วิ · CD 10 วิ", "active", 5, 0),
+    S("Come on!", "guard", 10, "มอบโล่สีฟ้า 20% ของ Max HP +5%/Lv ให้ตัวเองและเพื่อนในรัศมี 10 ช่อง +0.5 ช่อง/Lv · โล่อยู่ 5 วิ +1 วิทุก 3 Lv · ร่าย 1 วิ · CD 10 วิ", "buff", 10, 0),
+    S("Top Tank", "guard", 0, "VIT +2/Lv และ DEF +1.5%/Lv", "passive", 10, 0),
+    S("Thorn", "guard", 0, "เมื่อถูกโจมตี สะท้อนกลับใส่ผู้โจมตีด้วยพลัง DEF × 10%/Lv · ทำงานเฉพาะตอนถูกโจมตี", "passive", 5, 0),
+    S("Super Endurance", "guard", 0, "เพิ่มค่าป้องกันที่ได้จากเกราะสวมใส่ 20% + 2%/Lv (ยังไม่มีเกราะที่ให้ค่า DEF จึงยังไม่มีผล)", "passive", 10, 0)
+  ] },
+  berserker: { label: "Berserker", line: "Berserker · ดาเมจล้วน ดูดเลือด", skills: [
+    S("Blood Swing", "burst", 9, "หมุนฟันกระจายรอบตัว สีแดงเลือด ทุก 0.25 วิ เป็นเวลา 2.5 วิ รัศมี 6 ช่อง · ATK 80% + 5%/Lv · CD 5 วิ", "active", 10, 0),
+    S("Leap", "step", 7, "พุ่งตัวหาเป้าหมายในระยะ 7 ช่อง +1 ช่องทุก 3 Lv · ATK 100% + 5%/Lv · ลด DEF 30% และมีโอกาส 30% ทำให้สตัน · CD 3 วิ", "active", 10, 0),
+    S("Twin Blood", "slash", 5, "ฟันเป้าหมายเดี่ยวในระยะ 4 ช่อง 2 ครั้ง · ATK 120% + 10%/Lv · โอกาส 30% ทำให้เลือดไหล · CD 1.5 วิ", "active", 10, 0, { vfx: "twinblood", fps: 24 }),
+    S("Leech", "aim", 0, "ดูดเลือด 1% ของความเสียหายที่ทำได้ +1%/Lv", "passive", 10, 0),
+    S("Blood Born", "aim", 0, "ทุก 1% ของ Max HP ที่หายไป เพิ่ม ATK 1 + 0.5/Lv หน่วย · ที่ HP ต่ำกว่า 50% ATK เพิ่มอีก 10% + 1%/Lv", "passive", 10, 0),
+    S("Auto Swing", "burst", 0, "การโจมตีปกติมีโอกาส 3% + 1%/Lv ทำให้ Whirlwind ทำงานอัตโนมัติ (ความแรงตามเลเวล Whirlwind)", "passive", 10, 0)
+  ] },
+  hero: { label: "Hero", line: "Hero · โซ่ โล่ ไฟ คอมโบยาว", skills: [
+    S("Chain Cut", "step", 6, "โยนโซ่เกี่ยวเป้าหมายแล้วพุ่งเข้าหาในระยะ 7 ช่อง +1 ช่องทุก 3 Lv · ATK 80% + 5%/Lv · CD 3 วิ", "active", 10, 0),
+    S("Smash", "burst", 8, "โจมตีรอบตัวรัศมี 5 ช่อง ATK 60% + 5%/Lv และได้โล่ป้องกัน 2.5 วิ จำนวนเท่ากับ ATK 60% + 5%/Lv · CD 3 วิ", "active", 10, 0),
+    S("Edge Spurt", "slash", 9, "โจมตีเป้าเดี่ยว รวมพลังไฟอัดเข้าไปแล้วระเบิดออก ศัตรูในรัศมี 5 ช่อง · ฮิตแรก ATK 80% ฮิตสอง 80% + 10%/Lv · ติดไฟไหม้ · CD 5 วิ", "active", 10, 0),
+    S("Flame Slash", "step", 7, "พุ่งหาศัตรูในระยะ 6 ช่อง ทำดาเมจทุกตัวที่พุ่งผ่าน · ATK 80% + 5%/Lv · ถ้าฆ่าได้ด้วยสกิลนี้ ลด CD ของ Smash 1 วิ · CD 3 วิ", "active", 10, 0),
+    S("Combo!", "aim", 0, "ใช้สกิลต่อเนื่อง (ห่างกันไม่เกิน 5 วิ) เพิ่ม stack ละ 1 ได้สูงสุดเท่าเลเวลสกิล (สูงสุด 10) · ATK +2%/stack · stack เต็มได้ DEF +20", "passive", 10, 0),
+    S("Empower", "aim", 0, "ใช้สกิลครบทุก 15 ครั้ง −1 ครั้ง/Lv สกิลครั้งถัดไปจะถูกเสริมพลัง แรงขึ้น 100% และติดไฟไหม้เสมอ", "passive", 10, 0)
+  ] },
+  samurai: { label: "Samurai", line: "Samurai · ดาเมจ + ความคล่องตัว", skills: [
+    S("Slashhhhh", "step", 8, "ตั้งท่าชักดาบ 1.5 วิ แล้วพุ่งไปข้างหน้า 7 ช่อง +0.5 ช่อง/Lv ฟันเป้าหมายเดี่ยว ATK 200% + 10 ATK/Lv · ติดเลือดไหล · CD 5 วิ", "active", 10, 0),
+    S("Sunacchi!", "slash", 8, "ตั้งท่าชักดาบ 1.5 วิ แล้วฟาดลงอย่างรุนแรง (Heavy attack) เป้าหมายเดี่ยว ATK 250% + 10%/Lv · ลด DEF ศัตรู 30% + 1%/Lv · CD 4 วิ", "active", 10, 0),
+    S("Chain Slash", "step", 10, "ตั้งท่าชักดาบ 1.5 วิ แล้วพุ่งฟันศัตรูในระยะ 7 ช่อง 3 ฮิต +1 ฮิตทุก 3 Lv ฮิตละ ATK 80% + 5%/Lv · ถ้ามีศัตรูตัวเดียวจะฟันตัวเดิมครบทุกฮิต · CD 7 วิ", "active", 10, 0),
+    S("Katana Mastery", "aim", 0, "ATK +10 +2/Lv และ CRI +1%/Lv", "passive", 10, 0),
+    S("Double Slash", "slash", 0, "เปลี่ยนการโจมตีของ Slash เป็น Double Slash ฟัน 2 ครั้ง · มีโอกาส 2%/Lv ฟันครั้งที่ 3 (10% ที่ Lv.5) และ 1%/Lv ฟันครั้งที่ 4 (5% ที่ Lv.5)", "passive", 5, 0),
+    S("Counter Attack", "guard", 0, "เมื่อถูกโจมตี มีโอกาส 5% + 0.5%/Lv สวนกลับ ATK 80% และลด DEF ศัตรู 3 หน่วย (stack ได้ไม่จำกัด)", "passive", 10, 0)
+  ] }
+};
+VFX.charge = "/_blob/1cefdd785c33ff60cbf62c2bf34b5a75"; VFX.twin = "/_blob/99a8bd70ad06ecc5ccbdaf050a57fc8e";
+JOBS.archer = { label: "Archer", line: "Archer (ขั้น 1)", skills: [
+  S("Twin Shot", "shot", 4, "ยิงธนู 2 ดอกไปยังจุดที่เมาส์ชี้ (เลือกยิงตรงไหนก็ได้) ระยะสูงสุด Archer 9 ช่อง · Deadeye 14 ช่อง · ดอกละ ATK 60% + 5%/Lv · CD 1 วิ ลดลงตาม ASPD (ไม่ต่ำกว่า 0.25 วิ)", "active", 10, 3, { vfx: "twin", fps: 10 }),
+  S("Charge Shot", "shot", 8, "ชาร์จ 1.5 วิ แล้วยิงทะลุเป็นแนวด้านหน้า 10 ช่อง โดนทุกตัวที่ลูกศรไปถึง · ATK 180% + 10%/Lv · CD 5 วิ · เมื่อเป็น Deadeye จะใช้ Power Charge Shot แทนทันที (ชาร์จ 0.5 วิ ระยะ 20 ช่อง)", "active", 10, 2, { vfx: "charge", fps: 10 }),
+  S("Shot!", "aim", 0, "ATK +10/Lv · เฉพาะอาวุธระยะไกล", "passive", 10, 0),
+  S("Farshot", "aim", 0, "FLEE +1% และ AGI +1 ต่อ Lv · ระยะโจมตี +0.3 ช่อง/Lv (เฉพาะธนู)", "passive", 10, 0)
+] };
+JOBS.deadeye = { label: "Deadeye", line: "Deadeye · ระยะไกลสุด ดาเมจเป้าเดี่ยวแรงสุด", skills: [
+  S("Tornado Shot", "shot", 12, "ยิงเป้าหมายในระยะ 16 ช่อง แล้วแตกออกใส่ศัตรูรอบๆ 4 ดอก ดอกละ 1 ตัว (+1 ดอกทุก 5 Lv, สูงสุด 6) · ATK 120% + 5%/Lv · ถ้ามีศัตรูตัวเดียว ทุกดอกวนกลับมาเจาะตัวนั้น · CD 5 วิ", "active", 10, 0),
+  S("Pierce Shot", "shot", 10, "ยิงทะลุเป็นแนวตรง 22 ช่อง กว้าง 1 ช่อง โดนทุกตัวที่ผ่าน · ATK 120% + 5%/Lv · ลดเกราะ 20% + 1%/Lv (บอสครึ่งเดียว) · CD 4 วิ", "active", 10, 0),
+  S("Power Charge", "aim", 0, "Charge Shot ชาร์จเหลือ 0.5 วิ · ระยะเพิ่มเป็น 20 ช่อง · ดาเมจ Charge Shot +10%/Lv", "passive", 10, 0),
+  S("Extra Shot", "aim", 0, "Twin Shot มีโอกาส 5% + 5%/Lv ยิง 3 ดอก และ 1% + 1%/Lv ยิง 4 ดอก", "passive", 5, 0),
+  S("Eagle Eyes", "aim", 0, "ระยะโจมตี +0.5 ช่อง/Lv · CRI +1%/Lv", "passive", 10, 0),
+  S("Sub Set", "aim", 10, "บัฟตัวเอง ร่าย 1 วิ (−0.1 วิ/Lv) · การโจมตีครั้งถัดไปดาเมจ ×2 ทุกสกิล · CD 10 วิ (−0.5 วิ/Lv)", "buff", 10, 0)
+] };
+JOBS.gunner = { label: "Gunner", line: "Gunner · ยิงเร็ว หลบ ทำลายเกราะ", skills: [
+  S("Fragmenting Bullet", "shot", 8, "ยิงกระสุนแตกออกเป็นทรงกรวย ระยะ 7 ช่อง 3 ฮิต · ATK 80% + 3%/Lv · โอกาส 15% ติด Breaking Bad 10 stack · CD 5 วิ", "active", 10, 0),
+  S("Close Your Eye", "shot", 8, "โยนระเบิดแฟลชระยะ 5 ช่อง รัศมี 4 ช่อง · ATK 80% · HIT มอนสเตอร์ −3% − 3%/Lv · CD 6 วิ", "active", 10, 0),
+  S("Pistol Time", "aim", 0, "Twin Shot มีโอกาส 3%/Lv Twin Shot + 5%/Lv สกิลนี้ เปลี่ยนเป็นยิงรัว 6 นัด นัดละ ATK 20%", "passive", 10, 0),
+  S("Breaking Bad", "aim", 0, "ทุกครั้งที่โจมตีด้วยปืนคู่ ลดเกราะเป้าหมาย 0.1% + 0.1%/Lv ต่อ stack · stack ได้ไม่จำกัด", "passive", 10, 0),
+  S("Unlimited", "aim", 0, "สะสม ammo จากการยิงปืนคู่ · stack เต็มแล้วการโจมตีครั้งถัดไปยิงรัวเพิ่ม 1 ฮิตต่อ 10 stack (สูงสุด 6 ฮิต) ฮิตละ ATK 40% · ออร่าความร้อน 3 เฟส", "passive", 10, 0),
+  S("Dawn New Era", "aim", 15, "บัฟ ร่าย 1 วิ · อยู่ 30 วิ + 3 วิ/Lv · ASPD +0.5% + 0.5%/Lv · DEX +3 + 3/Lv · CD 30 วิ", "buff", 10, 0)
+] };
+JOBS.hunter = { label: "Hunter", line: "Hunter · ลูกศรทะลุและไฟ", skills: [
+  S("Siege Shot", "shot", 10, "ยิงลูกศรทะลุทุกตัวเป็นทรงกรวย 5 ดอก ระยะ 8 ช่อง · ATK 160% + 10%/Lv · สโลว์เป้าหมายที่โดน 30% · CD 3 วิ", "active", 10, 0),
+  S("Oil Shot", "shot", 10, "ปาขวดน้ำมันเป็นพื้นน้ำมัน รัศมี 5 ช่อง + 0.5 ช่อง/Lv · สโลว์ 30% 5 วิ · ถ้ามีระเบิดในพื้นที่จะกลายเป็นทะเลเพลิง เผา ATK 20% ทุก 0.2 วิ · CD 7 วิ", "active", 10, 0),
+  S("Play with Ash", "shot", 10, "ยิงลูกศรไฟ ATK 120% · ถ้าโดนศัตรูที่อยู่บนพื้น Oil Shot จะระเบิดทั้งพื้นที่ ATK 200% + 10%/Lv · CD 3 วิ", "active", 10, 0),
+  S("Sure Shot", "aim", 0, "ASPD ของ Hunter อยู่ที่ 0.90 และแปลง ASPD ที่เกิน 1.00 เป็น ATK (ทุก 0.01 = ATK +0.1 + 0.01/Lv)", "passive", 10, 0),
+  S("Surrender!", "aim", 0, "ATK +10% + 2%/Lv เมื่อโจมตีศัตรูที่พลังชีวิตต่ำกว่า 30%", "passive", 10, 0),
+  S("Autofire", "aim", 12, "สกิลของ Hunter ไม่ติดคูลดาวน์ 3 วิ + 0.5 วิ/Lv + CRI 20% · หมดบัฟแล้วใช้สกิลไม่ได้ 5 วิ · CD 20 วิ − 1 วิ/Lv", "buff", 5, 0)
+] };
+JOBS.arcaneshot = { label: "Arcaneshot", line: "Arcaneshot · ลูกศรผสมเวท", skills: [
+  S("Aurora", "shot", 12, "ยิงลำแสงออโรร่า ระยะ 12 ช่อง กว้าง 5 ช่อง · ATK 10% + MATK 10% · เป้าหมายรับดาเมจเพิ่ม 5% + 1%/Lv 5 วิ · CD 5 วิ", "active", 10, 0),
+  S("Starfall", "burst", 16, "ชาร์จ 1.5 วิ ยิงศรดาวตกระยะ 10 ช่อง รัศมี 5 ช่อง นาน 5 วิ · MATK 80% + 5%/Lv ทุก 0.25 วิ · โอกาส 8% สตัน 0.25 วิ · CD 14 วิ", "active", 10, 0),
+  S("Equip Magic", "aim", 12, "ยืมสกิลสายเวทมาร่ายอัตโนมัติเมื่อโจมตีด้วยสกิล Arcaneshot ไม่เกิน 2 ครั้ง/วิ · แรง 70% ของเดิม · เก็บได้ 1 สกิล +1 ที่ Lv.3 และ +1 ที่ Lv.5", "buff", 5, 0),
+  S("Magic Arrow", "aim", 0, "นำ 5% + 5%/Lv ของ ATK ไปเสริมเป็นค่า MATK", "passive", 10, 0),
+  S("Arcane Wisp", "aim", 0, "การโจมตีปกติมีโอกาส 20% + 3%/Lv เรียก Arcane Wisp 2 ตัว (+1 ทุก 3 Lv) · ATK 20% + MATK 20%", "passive", 10, 0),
+  S("Arcane Missile", "aim", 14, "การโจมตีปกติมีรัศมี 3 ช่อง เสริม MATK 30% + 3%/Lv · 10 วิ + 1 วิ/Lv", "buff", 10, 0)
+] };
+JOBS.thief = { label: "Thief", line: "Thief (ขั้น 1)", skills: [
+  S("Slice", "slash", 3, "เฉือนเป้าหมาย ATK 70% + 5%/Lv · ติดเลือดไหล 1 stack · CD 1 วิ ลดลงตาม ASPD (ไม่ต่ำกว่า 0.2 วิ)", "active", 10, 3),
+  S("Cobra Lash", "shot", 5, "ปามีดใส่เป้าหมาย เด้งไปหาศัตรูอีก 2 ตัว (+1 ตัวทุก 3 Lv) · ATK 70% · ติดพิษ 1 stack · CD 2 วิ", "active", 10, 1),
+  S("Double Strike", "slash", 0, "การโจมตีปกติมีโอกาสตี 2 ครั้ง · 15% + 1%/Lv", "passive", 10, 0),
+  S("Evasion", "step", 0, "AGI +2 + 2/Lv และ FLEE +5% + 2%/Lv", "passive", 5, 0),
+  S("Fast Hand", "step", 0, "ความเร็วโจมตี (ASPD) +1%/Lv", "passive", 10, 0),
+  S("Got It!", "step", 0, "การโจมตีปกติมีโอกาส 1%/Lv ขโมยของดรอปจากมอนสเตอร์ · 1 ครั้งต่อ 1 ตัว", "passive", 5, 0)
+] };
+JOBS.mage = { label: "Mage", line: "Mage (ขั้น 1)", skills: [
+  S("Mana Missile", "shot", 6, "ร่าย 1.5 วิ · ยิงกระสุนเวท 2 ลูก (+1 ลูกทุก 3 Lv) สุ่มหาศัตรูในรัศมี 6 ช่อง · ลูกละ MATK 80% + 5%/Lv · CD 3 วิ", "active", 10, 3),
+  S("Mana Flux", "burst", 8, "ระเบิดรอบตัว รัศมี 3 ช่อง · MATK 80% + 5%/Lv + 20% Max MP · ร่ายทันที เดินไปร่ายไปได้ · CD 1 วิ", "active", 10, 1),
+  S("Manashield", "guard", 12, "เกราะเวท 20% + 5%/Lv ของ Max MP รับความเสียหายก่อน HP · อยู่ 10 วิ · CD 15 วิ", "buff", 5, 0),
+  S("Staff", "aim", 0, "MATK +10/Lv · เฉพาะอาวุธเวทย์", "passive", 5, 0),
+  S("Knowledge", "aim", 0, "DEX +0.5/Lv และ INT +2/Lv", "passive", 10, 0)
+] };
+JOBS.thinker = { label: "Thinker", line: "Thinker (ขั้น 1)", skills: [] };
+JOBS.cleric = { label: "Cleric", line: "Cleric (ขั้น 1)", skills: [] };
+var CLASSES = [
+  { id: "Swordsman", th: "นักดาบ", jobs: ["base", "knight", "paladin", "berserker", "hero", "samurai"], final: "Sword Saint" },
+  { id: "Archer", th: "นักธนู", jobs: ["archer", "deadeye", "gunner", "hunter", "arcaneshot"], final: "Ranger" },
+  { id: "Thief", th: "โจร", jobs: ["thief"], final: "Nightblade", pending: "Assassin / Shadow Dancer / Trickster" },
+  { id: "Mage", th: "นักเวทย์", jobs: ["mage"], final: "Archmage", pending: "Chronomancy / Elementalist / Battlemage / Voodoojester" },
+  { id: "Thinker", th: "นักทดลอง", jobs: ["thinker"], final: "Grand Alchemist", pending: "Alchemist" },
+  { id: "Cleric", th: "พระ", jobs: ["cleric"], final: "", pending: "" }
+];
+var ORDER = Object.keys(JOBS);
+var DIRN = ["E", "SE", "S", "SW", "W", "NW", "N", "NE"];
+var manaCost = function (base, rank) { return Math.round(base * (1 + 0.2 * rank)); };
+class Component extends DCLogic {
+  st() {
+    var s = this.state || {};
+    var lv = s.lv;
+    if (!lv) { lv = {}; ORDER.forEach(function (k) { JOBS[k].skills.forEach(function (x) { lv[k + ":" + x.id] = x.lv; }); }); }
+    return { tier: s.tier, cls: s.cls || "Swordsman", job: s.job || "base", sel: s.sel || "Slash", lv: lv, points: s.points == null ? 4 : s.points, paused: !!s.paused, dir: s.dir == null ? 2 : s.dir };
+  }
+  renderVals() {
+    var self = this, St = this.st(), job = JOBS[St.job];
+    var CL = CLASSES.find(function (c) { return c.id === St.cls; }) || CLASSES[0];
+    var baseKey = CL.jobs[0];
+    var branches = CL.jobs.slice(1);
+    var tier = Math.min(2, St.tier || (St.job === baseKey ? 1 : 2));
+    if (tier === 2 && St.job === baseKey && branches.length) { St = Object.assign({}, St, { job: branches[0] }); job = JOBS[St.job]; }
+    if (tier === 2 && !branches.length) job = { label: "อาชีพขั้น 2", line: "อาชีพขั้น 2", skills: [] };
+    if (tier === 3) {
+      var hs = [];
+      for (var h = 1; h <= 6; h++) hs.push(S("สกิลวีรบุรุษ " + h, h <= 3 ? "slash" : h === 6 ? "aim" : "burst", null, "สกิลของอาชีพขั้นสูง " + (CL.final || CL.th) + " (อาชีพวีรบุรุษ) — ยังไม่ได้ออกแบบ เก็บช่องไว้ก่อน", h <= 3 ? "active" : h === 6 ? "buff" : "passive", 10, 0, { locked: true }));
+      job = { label: CL.final || "อาชีพขั้นสูง", line: (CL.final || "—") + " · อาชีพขั้นสูง (วีรบุรุษ)", skills: hs };
+      St = Object.assign({}, St, { job: "hero3" });
+    }
+    var key = function (id) { return St.job + ":" + id; };
+    var change = function (id, d, max) {
+      var c = self.st(), k = c.job + ":" + id, cur = c.lv[k];
+      if (d > 0 && (c.points < 1 || cur >= max)) return;
+      if (d < 0 && cur <= 0) return;
+      var n = Object.assign({}, c.lv); n[k] = cur + d;
+      self.setState({ lv: n, points: c.points - d, sel: id });
+    };
+    var skills = job.skills.map(function (x) {
+      var K = KIND[x.kind], l = St.lv[key(x.id)] || 0, pips = [];
+      for (var i = 0; i < x.max; i++) pips.push({ cls: i < l ? "pip-on" : "" });
+      return Object.assign({}, x, {
+        lv: l, pips: pips, kindLabel: K.label, chipBg: K.bg, chipFg: K.fg, icon: IC[x.effect] || IC.slash, tint: x.kind === "passive" ? "#b3bd50" : x.kind === "buff" ? "#8fa0ff" : "#ffc65a",
+        cls: x.id === St.sel ? "card-on" : "", noInc: !!x.locked || St.points < 1 || l >= x.max, noDec: l <= 0,
+        pick: function () { self.setState({ sel: x.id }); },
+        inc: function () { if (!x.locked) change(x.id, 1, x.max); }, dec: function () { change(x.id, -1, x.max); }
+      });
+    });
+    var sel = skills.find(function (x) { return x.id === St.sel; }) || skills[0] ||
+      { name: "—", kind: "passive", kindLabel: "", chipBg: "transparent", chipFg: "#c9ccd1", lv: 0, max: 0, mp: 0, noInc: true, inc: function () {},
+        detail: tier === 2 ? "อาชีพขั้น 2 ของ" + CL.th + " ยังไม่มีสกิลในเกม" + (CL.pending ? " · สายที่วางไว้: " + CL.pending : "") : CL.th + " ยังไม่มีสกิลในเกม (classActions.ts ยังว่าง)" };
+    var detail = Object.assign({}, sel, {
+      hasVfx: !!sel.vfx, vfxUrl: sel.vfx ? VFX[sel.vfx] : "",
+      dur: sel.vfx ? (12 / sel.fps).toFixed(2) + "s" : "0s",
+      vfxNote: sel.vfx ? "เอฟเฟกต์จริงจากเกม · 12 เฟรม · " + sel.fps + " fps" + (St.cls !== "Swordsman" ? " · ตัวละครในพรีวิวยังถือดาบ" : "") : (!skills.length ? "" : sel.kind === "passive" ? "Passive — มีผลตลอดเวลา ไม่มีแอนิเมชันตอนใช้" : "เอฟเฟกต์ของสกิลนี้ในเกมเป็นชีตคนละรูปแบบ · พรีวิวยังไม่ได้ต่อ"),
+      mpNow: sel.mp == null ? "[?]" : sel.mp === 0 ? "—" : (sel.lv === 0 ? "ยังไม่ได้เรียน" : manaCost(sel.mp, sel.lv)),
+      mpNext: sel.mp == null ? "[?]" : sel.mp === 0 ? "—" : (sel.lv >= sel.max ? "เต็มแล้ว" : manaCost(sel.mp, sel.lv + 1)),
+      line: job.line
+    });
+    var baseSkills = JOBS[baseKey].skills;
+    var castable = baseSkills.concat(St.job === baseKey ? [] : job.skills).filter(function (x) { return x.kind !== "passive" && (St.lv[(baseSkills.indexOf(x) >= 0 ? baseKey : St.job) + ":" + x.id] || 0) > 0; });
+    var hot = []; for (var i = 0; i < 8; i++) hot.push({ k: String(i + 1), icon: castable[i] ? (IC[castable[i].effect] || IC.slash) : "" });
+    var pickJob = function (k) { var f = JOBS[k].skills[0]; self.setState({ job: k, sel: f ? f.id : "" }); };
+    return {
+      classes: CLASSES.map(function (c) { return { label: c.th, cls: c.id === CL.id ? "ptab-on" : "", locked: false, pick: function () { var k = c.jobs[0], f = JOBS[k].skills[0]; self.setState({ cls: c.id, job: k, sel: f ? f.id : "" }); } }; }),
+      clsTh: CL.th, clsId: CL.id,
+      jobs: [
+        { t: 1, label: JOBS[baseKey].label },
+        { t: 2, label: "อาชีพขั้น 2" + (tier === 2 && branches.length ? " · " + JOBS[St.job].label : "") },
+        { t: 3, label: "อาชีพขั้นสูง · ล็อก (ปลดด้วยเควสเนื้อเรื่อง)" }
+      ].map(function (o) {
+        return { label: o.label, cls: o.t === tier ? "ptab-on" : "", locked: o.t === 3, pick: function () {
+          if (o.t === 3) return;
+          var c = self.st(), k = o.t === 1 ? baseKey : o.t === 2 ? (c.job !== baseKey && CL.jobs.indexOf(c.job) > 0 ? c.job : (branches[0] || baseKey)) : c.job;
+          var first = o.t === 3 ? "สกิลวีรบุรุษ 1" : (JOBS[k].skills[0] ? JOBS[k].skills[0].id : "");
+          self.setState({ tier: o.t, job: k, sel: first });
+        } };
+      }),
+      showBranches: tier === 2 && branches.length > 0,
+      branchTabs: branches.map(function (k) { return { label: JOBS[k].label, cls: k === St.job ? "ptab-on" : "", pick: function () { self.setState({ tier: 2, job: k, sel: JOBS[k].skills[0].id }); } }; }),
+      jobNote: tier === 3 ? "อาชีพขั้นสูง: " + (CL.final || "—") + " (อาชีพวีรบุรุษ) · ยังไม่เปิด — ช่องสกิลด้านล่างเว้นไว้ก่อน"
+        : !skills.length ? (tier === 2 ? "อาชีพขั้น 2 ของ" + CL.th + " ยังไม่มีสกิลในเกม" + (CL.pending ? " (" + CL.pending + ")" : "") : CL.th + " ยังไม่มีสกิลในเกม")
+        : tier === 1 ? "สกิลพื้นฐานของ" + CL.th + " · ได้ 1 แต้มต่อ JOB เลเวล" : job.line + " · เลือกได้ 1 สายต่อตัวละคร",
+      skills: skills, sel: detail, points: St.points, hotbar: hot,
+      dirs: DIRN.map(function (n, i) { return { name: n, cls: i === St.dir ? "dir-on" : "", pick: function () { self.setState({ dir: i }); } }; }),
+      dirY: (-St.dir * 224) + "px",
+      playCls: St.paused ? "paused" : "", playIcon: St.paused ? "▶" : "❚❚", playLabel: St.paused ? "เล่นแอนิเมชัน" : "หยุดแอนิเมชัน",
+      togglePlay: function () { self.setState({ paused: !self.st().paused }); },
+      reset: function () { self.setState({ lv: null, points: 4 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

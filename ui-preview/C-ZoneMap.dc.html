@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Zone Map Valenhold Network</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&amp;family=Pixelify+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffc65a}a:hover{color:#ffe6a8}
+.screen{position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Kanit',sans-serif;color:#efe9dc;background:#0c0b12 url(/_blob/f6107518044dbef0bbda9a68679aaf74) center/100% 100% no-repeat;image-rendering:pixelated}
+.screen button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 50%,transparent 45%,rgba(14,12,24,.6) 100%)}
+.px{font-family:'Pixelify Sans','Kanit',sans-serif}
+.win{position:absolute;background-color:#1d1b26;background-image:repeating-linear-gradient(45deg,rgba(180,170,255,.03) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 3px #0c0b12,inset 0 0 0 6px #5d5876,inset 0 0 0 9px #2c2a3a,inset 0 0 0 12px #0c0b12,inset 0 14px 30px -10px rgba(255,170,80,.2);clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.win::before{content:'';position:absolute;inset:16px;pointer-events:none;background:linear-gradient(#8a8d94,#8a8d94) top left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) top right/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom left/6px 6px no-repeat,linear-gradient(#8a8d94,#8a8d94) bottom right/6px 6px no-repeat}
+.rule{height:6px;flex-shrink:0;background:linear-gradient(#0c0b12,#0c0b12) 0 0/100% 3px no-repeat,linear-gradient(#36334a,#36334a) 0 3px/100% 3px no-repeat}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;background:#1d1b26;border:0;font-size:14px;white-space:nowrap;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #5d5876}
+.node:hover{color:#ffc65a}
+.node-on{color:#ffc65a;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 0 0 4px #e8892b,0 0 16px rgba(255,170,60,.55)}
+.ico{width:22px;height:22px;display:grid;place-items:center;background:#0c0b12;box-shadow:inset 0 0 0 2px #e8892b;color:#ffc65a;font-family:'Pixelify Sans',monospace;font-size:12px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;background:transparent;border:0;text-align:left;font-size:15px}
+.row:hover{background:rgba(255,255,255,.04)}
+.row-on{background:rgba(232,137,43,.14);box-shadow:inset 3px 0 0 #e8892b;color:#ffc65a}
+.tag{margin-left:auto;font-size:12px;color:#c9ccd1;white-space:nowrap}
+.btn{padding:10px 0;flex:1;border:0;font-size:15px}
+.btn-main{background:#e8892b;color:#1b1c20;font-weight:600;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #c4561c,inset 0 3px 0 2px #ffc65a}
+.btn-ghost{background:#36334a;color:#efe9dc;box-shadow:inset 0 0 0 2px #0c0b12,inset 0 -4px 0 2px #24222f,inset 0 3px 0 2px #5d5876}
+</style>
+</helmet>
+<div class="screen">
+  <div class="vignette" aria-hidden="true"></div>
+  <sc-for list="{{nodes}}" as="n" hint-placeholder-count="11">
+    <button class="node {{n.cls}}" style="left: {{n.x}}%; top: {{n.y}}%" onClick="{{n.pick}}">
+      <span class="ico">{{n.ico}}</span><span>{{n.name}}</span>
+    </button>
+  </sc-for>
+
+  <!-- zone plate (covers the one painted in the reference) -->
+  <div class="win" style="right: 10px; top: 6px; width: 310px; height: 134px; padding: 20px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center">
+    <span class="px" style="font-size: 17px; font-weight: 700; color: #ffc65a; line-height: 1.25">Valenhold: Grand Metropolitan Network</span>
+    <span class="px" style="font-size: 13px; color: #c9ccd1">Lv 1 – 25 · ราตรี 21:40</span>
+  </div>
+  <svg style="position: absolute; left: 1414px; top: 118px" width="76" height="76" viewBox="0 0 19 19" shape-rendering="crispEdges" role="img" aria-label="เข็มทิศ">
+    <rect x="3" y="0" width="13" height="19" fill="#0c0b12"></rect><rect x="0" y="3" width="19" height="13" fill="#0c0b12"></rect><rect x="1" y="1" width="17" height="17" fill="#0c0b12"></rect>
+    <rect x="4" y="1" width="11" height="17" fill="#5d5876"></rect><rect x="1" y="4" width="17" height="11" fill="#5d5876"></rect><rect x="2" y="2" width="15" height="15" fill="#5d5876" opacity="0"></rect>
+    <rect x="4" y="2" width="11" height="15" fill="#2c2a3a"></rect><rect x="2" y="4" width="15" height="11" fill="#2c2a3a"></rect>
+    <rect x="9" y="3" width="1" height="6" fill="#ff6b5a"></rect><rect x="8" y="5" width="3" height="3" fill="#ff6b5a"></rect>
+    <rect x="9" y="10" width="1" height="6" fill="#c9ccd1"></rect><rect x="8" y="11" width="3" height="3" fill="#c9ccd1"></rect>
+    <rect x="8" y="8" width="3" height="3" fill="#ffc65a"></rect>
+  </svg>
+
+  <aside class="win" aria-label="เขตในเมือง" style="left: 16px; top: 16px; width: 330px; padding: 24px 22px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span class="px" style="font-size: 18px; font-weight: 700; color: #ffc65a">เขตในเมือง</span>
+      <span class="px" style="font-size: 13px; color: #c9ccd1">{{count}} จุด</span>
+    </div>
+    <div class="rule"></div>
+    <div style="display: flex; flex-direction: column; gap: 1px">
+      <sc-for list="{{nodes}}" as="n" hint-placeholder-count="11">
+        <button class="row {{n.rowCls}}" onClick="{{n.pick}}">
+          <span class="ico">{{n.ico}}</span><span>{{n.name}}</span><span class="tag">{{n.kind}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="rule"></div>
+    <span class="px" style="font-size: 17px; font-weight: 700; color: #efe9dc">{{sel.name}}</span>
+    <span style="font-size: 14px; color: #c9ccd1">{{sel.note}}</span>
+    <div style="display: flex; gap: 8px; margin-top: 4px">
+      <button class="btn btn-main">เดินไปที่นี่</button>
+      <button class="btn btn-ghost">แผนที่โลก</button>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+var NODES = [
+  { id: "castle", ico: "C", name: "พื้นที่ปราสาทเมืองหลวง", kind: "ปราสาท", x: 50.5, y: 36, note: "ศูนย์กลางเมือง เชื่อมกับทุกหมู่บ้านด้วยโซ่" },
+  { id: "v1", ico: "1", name: "หมู่บ้าน 1", kind: "หมู่บ้าน", x: 63.3, y: 8.5, note: "เกาะไกลด้านบน · [ชื่อ / NPC ?]" },
+  { id: "v2", ico: "2", name: "หมู่บ้าน 2", kind: "หมู่บ้าน", x: 68.7, y: 31, note: "[ชื่อ / NPC ?]" },
+  { id: "v3", ico: "3", name: "หมู่บ้าน 3", kind: "หมู่บ้าน", x: 77.3, y: 55, note: "[ชื่อ / NPC ?]" },
+  { id: "v4", ico: "4", name: "หมู่บ้าน 4", kind: "หมู่บ้าน", x: 68.3, y: 79, note: "[ชื่อ / NPC ?]" },
+  { id: "v5", ico: "5", name: "หมู่บ้าน 5", kind: "หมู่บ้าน", x: 50.9, y: 89, note: "[ชื่อ / NPC ?]" },
+  { id: "v6", ico: "6", name: "หมู่บ้าน 6", kind: "หมู่บ้าน", x: 33.4, y: 78, note: "[ชื่อ / NPC ?]" },
+  { id: "v7", ico: "7", name: "หมู่บ้าน 7", kind: "หมู่บ้าน", x: 27, y: 53, note: "[ชื่อ / NPC ?]" },
+  { id: "v8", ico: "8", name: "หมู่บ้าน 8", kind: "หมู่บ้าน", x: 32.6, y: 29, note: "[ชื่อ / NPC ?]" },
+  { id: "camp", ico: "T", name: "ลานฝึก", kind: "Novice", x: 13, y: 76, note: "Novice Training Area · ทางออกสู่ Willow Outskirts (Lv 1–15)" },
+  { id: "station", ico: "A", name: "Chain-Way Station", kind: "ศาลสมอ", x: 88, y: 41, note: "สถานีกว้านโซ่ข้ามเกาะ · จุดวาร์ป" }
+];
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, cur = (this.state && this.state.sel) || "castle";
+    var nodes = NODES.map(function (n) {
+      return Object.assign({}, n, { cls: n.id === cur ? "node-on" : "", rowCls: n.id === cur ? "row-on" : "", pick: function () { self.setState({ sel: n.id }); } });
+    });
+    return { nodes: nodes, sel: NODES.find(function (n) { return n.id === cur; }) || NODES[0], count: NODES.length };
+  }
+}
+</script>
+</body>
+</html>
